@@ -1,0 +1,83 @@
+{
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.latex.auxDir": "%OUTDIR%",
+    "latex-workshop.latex.outDir": "%DIR%/build",
+    "latex-workshop.latex.clean.subfolder.enabled": true,
+    "latex-workshop.latex.clean.method": "glob",
+    "latex-workshop.latex.clean.fileTypes": [
+        "*.aux",
+        "*.bbl",
+        "*.bcf",
+        "*.blg",
+        "*.fdb_latexmk",
+        "*.fls",
+        "*.lof",
+        "*.log",
+        "*.lot",
+        "*.nlo",
+        "*.out",
+        "*.run.xml",
+        "*.synctex.gz",
+        "*.toc"
+    ],
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.latex.recipe.default": "latexmk (pdf)",
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-pdf",
+                "-interaction=nonstopmode",
+                "-synctex=1",
+                "-file-line-error",
+                "-outdir=%OUTDIR%",
+                "-auxdir=%OUTDIR%",
+                "%DOC%"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk (pdf)",
+            "tools": [
+                "latexmk"
+            ]
+        }
+    ],
+    "ltex.language": "de-AT",
+    "ltex.enabled": [
+        "latex",
+        "bibtex",
+        "markdown"
+    ],
+    "ltex.additionalRules.enablePickyRules": true,
+    "ltex.diagnosticSeverity": "information",
+    "ltex.dictionary": {
+        "en-US": [
+            "manipulability",
+            "Yoshikawa",
+            "Denavit",
+            "Hartenberg",
+            "kinematics",
+            "Jacobian",
+            "isotropy",
+            "resilience",
+            "end-effector"
+        ],
+        "de-AT": [
+            "Manipulierbarkeit",
+            "Yoshikawa",
+            "Denavit",
+            "Hartenberg",
+            "Kinematik",
+            "Jacobi",
+            "Isotropie",
+            "Resilienz",
+            "Endeffektor",
+            "Rückwärtskinematik"
+        ]
+    },
+    "editor.wordWrap": "on",
+    "editor.wrappingIndent": "same"
+}

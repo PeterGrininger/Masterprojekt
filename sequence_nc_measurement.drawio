@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="nc-measurement-sequence" name="Automatische NC-Messung">
+    <mxGraphModel dx="1800" dy="2300" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="2500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Automatische NC-Messung inklusive Handshake" style="text;html=1;align=left;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1700" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="prerequisites" value="&lt;b&gt;Voraussetzung:&lt;/b&gt; Tracker bereit, NC verbunden; start_program(point_nc | pose_nc) erfolgreich.&lt;br&gt;Session hat EventBus, MeasurementManager und WorkerHandshakeController erstellt und ncuFunHsReq abonniert.&lt;br&gt;pose_nc: Transformation aktiv, PositionTo eingeschaltet. point_nc: kein PositionTo. Verbindungsaufbau und Programmstart sind hier nicht als Nachrichten dargestellt." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=14;fillColor=#f5f5f5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1720" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="phase-request" value="1  NC-Anforderung und Dispatch in den gemeinsamen Worker" style="text;html=1;align=left;spacing=8;fontSize=16;fontStyle=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="295" width="1720" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="phase-measurement" value="2  Messung und Dateiexport (erfolgreicher Versuch)" style="text;html=1;align=left;spacing=8;fontSize=16;fontStyle=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="735" width="1720" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="phase-ack" value="3  Ergebnisbereitschaft und NC-Quittierung" style="text;html=1;align=left;spacing=8;fontSize=16;fontStyle=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1325" width="1720" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="nc" value="&lt;b&gt;Siemens NC / OPC UA&lt;/b&gt;&lt;br&gt;via OpcUaManagerAdapter" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="controller" value="&lt;b&gt;WorkerHandshakeController&lt;/b&gt;&lt;br&gt;erbt NCHandshakeController" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="285" y="210" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="session" value="&lt;b&gt;TrackerSession&lt;/b&gt;&lt;br&gt;Dispatch / ein Worker" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="550" y="210" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="bus" value="&lt;b&gt;EventBus&lt;/b&gt;&lt;br&gt;synchrone Callbacks" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="800" y="210" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="manager" value="&lt;b&gt;MeasurementManager&lt;/b&gt;&lt;br&gt;Messung / Messpuffer" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="210" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="tracker" value="&lt;b&gt;LeicaSDKWrapper&lt;/b&gt;&lt;br&gt;LMF SDK / Lasertracker" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="210" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="export" value="&lt;b&gt;ExportService&lt;/b&gt;&lt;br&gt;Dateien" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1550" y="210" width="210" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="life-nc" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="150" y="270" as="sourcePoint"/><mxPoint x="150" y="1840" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="life-controller" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="405" y="270" as="sourcePoint"/><mxPoint x="405" y="1840" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="life-session" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="660" y="270" as="sourcePoint"/><mxPoint x="660" y="1840" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="life-bus" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="910" y="270" as="sourcePoint"/><mxPoint x="910" y="1840" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="life-manager" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1160" y="270" as="sourcePoint"/><mxPoint x="1160" y="1840" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="life-tracker" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1410" y="270" as="sourcePoint"/><mxPoint x="1410" y="1840" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="life-export" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1655" y="270" as="sourcePoint"/><mxPoint x="1655" y="1840" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m01" value="1. ncuFunHsReq = 1&lt;br&gt;_on_request_changed(1)" style="endArrow=open;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="150" y="380" as="sourcePoint"/><mxPoint x="405" y="380" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m02" value="2. _dispatch_nc_signal(1)&lt;br&gt;Executor.submit(process)" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="405" y="450" as="sourcePoint"/><mxPoint x="660" y="450" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m03" value="3. Im Worker: _handle_request_changed(1)" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="660" y="515" as="sourcePoint"/><mxPoint x="405" y="515" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m04" value="4. Pose/Target fortschalten; TCP und konfigurierte NC-Werte lesen" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="405" y="580" as="sourcePoint"/><mxPoint x="150" y="580" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m05" value="5. state = PROCESSING; publish(MEASUREMENT_REQUESTED, payload)" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="405" y="640" as="sourcePoint"/><mxPoint x="910" y="640" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m06" value="6. Callback: _measure_nc(payload)" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="910" y="700" as="sourcePoint"/><mxPoint x="660" y="700" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m07" value="7. retry_measurement(request_data=payload)" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="660" y="820" as="sourcePoint"/><mxPoint x="1160" y="820" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m08" value="8. [nur pose_nc] position_to(TCP)" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1160" y="885" as="sourcePoint"/><mxPoint x="1410" y="885" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m09" value="9. publish(MEASUREMENT_STARTED)" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1160" y="950" as="sourcePoint"/><mxPoint x="910" y="950" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m10" value="10. measure(); optional Temperatur lesen" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1160" y="1015" as="sourcePoint"/><mxPoint x="1410" y="1015" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m11" value="11. Point6D / Temperatur" style="endArrow=open;dashed=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1410" y="1075" as="sourcePoint"/><mxPoint x="1160" y="1075" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m12" value="12. Messpuffer erweitern; konfigurierte export_*() aufrufen" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1160" y="1140" as="sourcePoint"/><mxPoint x="1655" y="1140" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m13" value="13. Rueckgabe bool (wird vom Messmanager nicht ausgewertet)" style="endArrow=open;dashed=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1655" y="1200" as="sourcePoint"/><mxPoint x="1160" y="1200" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m14" value="14. publish(MEASUREMENT_FINISHED, point)" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1160" y="1270" as="sourcePoint"/><mxPoint x="910" y="1270" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m15" value="15. Callback: _on_measurement_finished(point)" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="910" y="1410" as="sourcePoint"/><mxPoint x="405" y="1410" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m16" value="16. write(ncuFunHsResp, 1)&lt;br&gt;WAIT_FOR_ACK; Timer 5 s starten" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="405" y="1480" as="sourcePoint"/><mxPoint x="150" y="1480" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m17" value="17. Point6D zurueck (nach synchronen Event-Callbacks)" style="endArrow=open;dashed=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1160" y="1550" as="sourcePoint"/><mxPoint x="660" y="1550" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="record-note" value="Session: _record_measurement(point, request)&lt;br&gt;API-Ergebnisliste im RAM aktualisieren; Worker-Aufruf endet." style="shape=note;whiteSpace=wrap;html=1;align=left;spacing=8;fontSize=12;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="690" y="1570" width="480" height="60" as="geometry"/></mxCell>
+        <mxCell id="m18" value="18. NC quittiert: ncuFunHsReq = 0&lt;br&gt;Callback -&gt; Session-Dispatch -&gt; Worker" style="endArrow=open;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="150" y="1690" as="sourcePoint"/><mxPoint x="405" y="1690" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m19" value="19. _complete_handshake(): Timer stoppen;&lt;br&gt;write(ncuFunHsResp, 0)" style="endArrow=block;endFill=1;html=1;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="405" y="1760" as="sourcePoint"/><mxPoint x="150" y="1760" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="ready-note" value="COMPLETED -&gt; PROGRAM_RUNNING; bereit fuer die naechste Anforderung.&lt;br&gt;Target 1..3, danach naechste Pose. Ein Durchlauf entspricht einem Target." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=10;fontSize=14;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1870" width="1720" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="failure-note" value="&lt;b&gt;Alternative: Messung scheitert&lt;/b&gt;&lt;br&gt;&lt;br&gt;retry_measurement(): maximal 3 Versuche; nach erfolglosem Versuch 0,5 s Pause.&lt;br&gt;Danach MEASUREMENT_FAILED -&gt; Controller._on_measurement_failed().&lt;br&gt;Pose-ID in output_data/failed_poses.csv speichern und als fehlgeschlagen markieren.&lt;br&gt;Danach ebenfalls Resp = 1 / WAIT_FOR_ACK; weitere Targets derselben Pose&lt;br&gt;werden ohne Messung quittiert. Fehler beim Schreiben der Fehlerdatei: ERROR.&lt;br&gt;Auch Verbindungsverlust / unerwartete Messausnahme kann MEASUREMENT_FAILED ausloesen." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=13;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1970" width="840" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="timeout-note" value="&lt;b&gt;Alternative: NC-ACK fehlt&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nach 5 s im Zustand WAIT_FOR_ACK setzt der Timer den Controller auf ERROR.&lt;br&gt;Kein automatisches Resp = 0 und kein automatischer Neustart.&lt;br&gt;Timer laeuft ausserhalb des gemeinsamen Workers.&lt;br&gt;&lt;br&gt;Bereits fehlgeschlagene Pose: direkt Resp = 1, ohne neue Messanforderung.&lt;br&gt;Handshake-Ausnahmen: protokollieren und Controller auf ERROR setzen." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fontSize=13;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="910" y="1970" width="850" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Leseschluessel / Vereinfachungen&lt;/b&gt;&lt;br&gt;Zeit von oben nach unten. Volle Pfeilspitze: synchroner Aufruf; offene Spitze: eingehendes NC-Signal; gestrichelt: Rueckgabe.&lt;br&gt;EventBus ruft Subscriber synchron auf, nicht ueber eine separate Queue. Nach Dispatch laufen die Messschritte im einen Session-Worker.&lt;br&gt;NC + Adapter sowie SDK + Tracker sind jeweils zusammengefasst. Lese-Rueckgaben und reine Callback-Rueckgaben sind fuer die Lesbarkeit ausgelassen.&lt;br&gt;Resp = 1 bedeutet Handshake-Ergebnisbereitschaft, nicht zwingend erfolgreiche Messung oder erfolgreichen Export. ACK kann bereits eintreffen, bevor die Session das API-Ergebnis erfasst; es wird im Worker eingereiht." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=12;fontSize=13;fillColor=#f5f5f5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2220" width="1720" height="140" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

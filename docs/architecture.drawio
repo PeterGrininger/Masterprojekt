@@ -1,0 +1,785 @@
+<mxfile host="65bd71144e">
+    <diagram id="y2EEM-MSoqrSsEEDmb2b" name="Page-1">
+        <mxGraphModel dx="1177" dy="2052" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;arcSize=4;" value="Python Application" vertex="1">
+                    <mxGeometry height="1940" width="1670" x="620" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;arcSize=7;" value="Device Layer" vertex="1">
+                    <mxGeometry height="630" width="1340" x="760" y="1510" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;glass=0;roundedPerimeter=1;shadow=0;gradientColor=none;arcSize=5;" value="GUI Layer / lasertracker_nc_interface_gui" vertex="1">
+                    <mxGeometry height="900" width="1610" x="600" y="-850" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-tracker-api" parent="JJKGk28lVjGAUk6_W8rv-3" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="app/tracker-api.service.ts" vertex="1">
+                    <mxGeometry height="300" width="290" x="20" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-tracker-api-content" parent="gui-tracker-api" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;TrackerApiService&lt;/b&gt;&lt;br&gt;overview, status, measurements&lt;br&gt;startProgram, stopProgram&lt;br&gt;connect, disconnect&lt;br&gt;connectNc, disconnectNc&lt;br&gt;measure, clearMeasurements&lt;br&gt;&lt;br&gt;&lt;b&gt;Interfaces&lt;/b&gt;&lt;br&gt;TrackerStatus, Measurement&lt;br&gt;LogEntry, ExportFile, Overview" vertex="1">
+                    <mxGeometry height="270" width="290" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-tracker-session" parent="JJKGk28lVjGAUk6_W8rv-3" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="app/tracker-session.service.ts" vertex="1">
+                    <mxGeometry height="300" width="290" x="335" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-tracker-session-content" parent="gui-tracker-session" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;TrackerSessionService&lt;/b&gt;&lt;br&gt;constructor&lt;br&gt;programLabel&lt;br&gt;startProgram, stopProgram&lt;br&gt;toggleTracker, toggleNc&lt;br&gt;measure, clearMeasurements&lt;br&gt;command" vertex="1">
+                    <mxGeometry height="270" width="290" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-configuration-api" parent="JJKGk28lVjGAUk6_W8rv-3" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="app/configuration-api.service.ts" vertex="1">
+                    <mxGeometry height="300" width="290" x="650" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-configuration-api-content" parent="gui-configuration-api" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;ConfigurationApiService&lt;/b&gt;&lt;br&gt;load, save&lt;br&gt;browseNodes, nodeMetadata&lt;br&gt;&lt;br&gt;&lt;b&gt;Interfaces&lt;/b&gt;&lt;br&gt;JsonObject, ConfigurationDocument&lt;br&gt;OpcBrowseNode, OpcBrowsePage&lt;br&gt;OpcNodeMetadata&lt;br&gt;&lt;br&gt;&lt;b&gt;Types&lt;/b&gt;&lt;br&gt;JsonValue, ConfigurationName&lt;br&gt;ConfigurationDocuments" vertex="1">
+                    <mxGeometry height="270" width="290" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-app" parent="JJKGk28lVjGAUk6_W8rv-3" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="app/app.component.ts" vertex="1">
+                    <mxGeometry height="110" width="290" x="965" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-app-content" parent="gui-app" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;AppComponent&lt;/b&gt;&lt;br&gt;app.component.html&lt;br&gt;app.component.scss" vertex="1">
+                    <mxGeometry height="80" width="290" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-app-config" parent="JJKGk28lVjGAUk6_W8rv-3" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="app/app.config.ts" vertex="1">
+                    <mxGeometry height="160" width="290" x="965" y="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-app-config-content" parent="gui-app-config" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="appConfig: ApplicationConfig" vertex="1">
+                    <mxGeometry height="130" width="290" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-main" parent="JJKGk28lVjGAUk6_W8rv-3" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="main.ts" vertex="1">
+                    <mxGeometry height="110" width="290" x="1280" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-main-content" parent="gui-main" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="bootstrapApplication(AppComponent, appConfig)" vertex="1">
+                    <mxGeometry height="80" width="290" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-routes" parent="JJKGk28lVjGAUk6_W8rv-3" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="app/app.routes.ts" vertex="1">
+                    <mxGeometry height="160" width="290" x="1280" y="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-routes-content" parent="gui-routes" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="routes: Routes&lt;br&gt;loadComponent&lt;br&gt;canDeactivate: canLeave()" vertex="1">
+                    <mxGeometry height="130" width="290" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-overview" parent="JJKGk28lVjGAUk6_W8rv-3" style="swimlane;whiteSpace=wrap;html=1;startSize=44;" value="app/pages/measurement-overview/&lt;br&gt;measurement-overview.component.ts" vertex="1">
+                    <mxGeometry height="490" width="370" x="20" y="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-overview-content" parent="gui-overview" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;MeasurementOverviewComponent&lt;/b&gt;&lt;br&gt;constructor&lt;br&gt;clearLogs, selectMeasurement, openLogs&lt;br&gt;programLabel, startProgram, stopProgram&lt;br&gt;toggleTracker, toggleNc&lt;br&gt;measure, clearMeasurements, openDialog&lt;br&gt;&lt;br&gt;&lt;b&gt;get&lt;/b&gt;&lt;br&gt;apiOnline, pending, status, measurements&lt;br&gt;overview, updatedAt, message, logFilter&lt;br&gt;logsHiddenUntil, canMeasure, canStartProgram&lt;br&gt;programActive, visibleLogs&lt;br&gt;measurementGroups, measurementRows, busy&lt;br&gt;&lt;b&gt;set&lt;/b&gt; logFilter&lt;br&gt;&lt;br&gt;measurement-overview.component.html&lt;br&gt;measurement-overview.component.scss" vertex="1">
+                    <mxGeometry height="446" width="370" y="44" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-configurations" parent="JJKGk28lVjGAUk6_W8rv-3" style="swimlane;whiteSpace=wrap;html=1;startSize=44;" value="app/pages/configurations/&lt;br&gt;configurations.component.ts" vertex="1">
+                    <mxGeometry height="490" width="370" x="410" y="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-configurations-content" parent="gui-configurations" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;ConfigurationsComponent&lt;/b&gt;&lt;br&gt;constructor, touch, canLeave, beforeUnload&lt;br&gt;load, fieldValue, applyDocument&lt;br&gt;dirty, canSave, save, revert, reloadSection&lt;br&gt;importTransformation, fieldError, errorText&lt;br&gt;customNodeName, customNodeDraft&lt;br&gt;rebuildCustomNodes, addCustomNode&lt;br&gt;removeCustomNode, browseNodes&lt;br&gt;&lt;b&gt;get&lt;/b&gt; saveBlockedReason, canBrowseNodes&lt;br&gt;customNodeGroups, customNodeNamesUnique&lt;br&gt;&lt;br&gt;&lt;b&gt;Funktionen&lt;/b&gt;&lt;br&gt;textField, numberField, checkboxField&lt;br&gt;validateField, createSection, valueAt, setValueAt&lt;br&gt;&lt;b&gt;Interfaces&lt;/b&gt;&lt;br&gt;ConfigurationField, FieldGroup, ConfigurationSection&lt;br&gt;&lt;b&gt;Types&lt;/b&gt; FieldValue&lt;br&gt;&lt;br&gt;configurations.component.html / .scss&lt;br&gt;&lt;b&gt;Details: Seite Custom Nodes + OPC UA Browser&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="446" width="370" y="44" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-data" parent="JJKGk28lVjGAUk6_W8rv-3" style="swimlane;whiteSpace=wrap;html=1;startSize=44;" value="app/pages/data/&lt;br&gt;data.component.ts" vertex="1">
+                    <mxGeometry height="490" width="370" x="800" y="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-data-content" parent="gui-data" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;DataComponent&lt;/b&gt;&lt;br&gt;constructor&lt;br&gt;deleteFile, openPreview&lt;br&gt;fileFormat, formatLabel, fileLabel&lt;br&gt;formatBytes, downloadUrl&lt;br&gt;&lt;br&gt;&lt;b&gt;Types&lt;/b&gt; FileFormat&lt;br&gt;&lt;br&gt;data.component.html&lt;br&gt;data.component.scss" vertex="1">
+                    <mxGeometry height="446" width="370" y="44" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-graph" parent="JJKGk28lVjGAUk6_W8rv-3" style="swimlane;whiteSpace=wrap;html=1;startSize=44;" value="app/pages/graph/&lt;br&gt;graph.component.ts" vertex="1">
+                    <mxGeometry height="490" width="370" x="1190" y="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="gui-graph-content" parent="gui-graph" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;GraphComponent&lt;/b&gt;&lt;br&gt;&lt;br&gt;graph.component.html&lt;br&gt;graph.component.scss" vertex="1">
+                    <mxGeometry height="446" width="370" y="44" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="&lt;div&gt;Lasertracker&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="50" width="120" x="830" y="2790" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=middle;" value="&lt;div&gt;Siemens NC&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="50" width="120" x="1310" y="2790" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;arcSize=7;" value="&lt;div&gt;Workflow Engine Layer&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="430" width="1580" x="670" y="1050" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-54" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;arcSize=6;dashed=1;" value="Persistence Layer - GEPLANT" vertex="1">
+                    <mxGeometry height="220" width="240" x="2410" y="1082" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-55" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;dashed=1;" value="DB: nur Entwurf" vertex="1">
+                    <mxGeometry height="156" width="140" x="2460" y="1113" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-56" parent="JJKGk28lVjGAUk6_W8rv-55" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="Jobs" vertex="1">
+                    <mxGeometry height="26" width="140" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-57" parent="JJKGk28lVjGAUk6_W8rv-55" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="Measurements" vertex="1">
+                    <mxGeometry height="26" width="140" y="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-58" parent="JJKGk28lVjGAUk6_W8rv-55" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="Events" vertex="1">
+                    <mxGeometry height="26" width="140" y="78" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-59" parent="JJKGk28lVjGAUk6_W8rv-55" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="Logs\ Errors" vertex="1">
+                    <mxGeometry height="26" width="140" y="104" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-60" parent="JJKGk28lVjGAUk6_W8rv-55" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="Settings" vertex="1">
+                    <mxGeometry height="26" width="140" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-61" edge="1" parent="1" source="JJKGk28lVjGAUk6_W8rv-162" style="endArrow=open;html=1;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="JJKGk28lVjGAUk6_W8rv-54" value="geplant; aktuell keine DB">
+                    <mxGeometry height="50" relative="1" width="50" as="geometry">
+                        <mxPoint x="1710" y="1340" as="sourcePoint"/>
+                        <mxPoint x="2180" y="1265" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-113" edge="1" parent="1" source="JJKGk28lVjGAUk6_W8rv-164" style="endArrow=block;endSize=16;endFill=0;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="JJKGk28lVjGAUk6_W8rv-163" value="">
+                    <mxGeometry relative="1" width="160" as="geometry">
+                        <Array as="points"/>
+                        <mxPoint x="890" y="1764" as="sourcePoint"/>
+                        <mxPoint x="890" y="1735" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-114" edge="1" parent="1" source="JJKGk28lVjGAUk6_W8rv-153" style="endArrow=open;endSize=12;dashed=1;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="JJKGk28lVjGAUk6_W8rv-163" value="">
+                    <mxGeometry relative="1" width="160" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="760" y="1400"/>
+                        </Array>
+                        <mxPoint x="540" y="1380" as="sourcePoint"/>
+                        <mxPoint x="890" y="1527" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-120" edge="1" parent="1" source="JJKGk28lVjGAUk6_W8rv-167" style="endArrow=block;endSize=16;endFill=0;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="JJKGk28lVjGAUk6_W8rv-166" value="">
+                    <mxGeometry relative="1" width="160" as="geometry">
+                        <Array as="points"/>
+                        <mxPoint x="1370" y="1830" as="sourcePoint"/>
+                        <mxPoint x="1370" y="1722" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-121" edge="1" parent="1" source="JJKGk28lVjGAUk6_W8rv-158" style="endArrow=open;endSize=12;dashed=1;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="JJKGk28lVjGAUk6_W8rv-166" value="">
+                    <mxGeometry relative="1" width="160" x="0.6966" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1440" y="1440"/>
+                        </Array>
+                        <mxPoint x="1290" y="1290" as="sourcePoint"/>
+                        <mxPoint x="1370" y="1540" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-145" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;spacing=10;arcSize=6;" value="&lt;b&gt;&amp;lt;&amp;lt;external library&amp;gt;&amp;gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;Leica LMF SDK (.NET)&lt;/b&gt;&lt;br&gt;&lt;br&gt;LMF.Tracker.Connection.dll&lt;br&gt;pythonnet / CoreCLR&lt;br&gt;&lt;br&gt;Im Backend-Prozess geladen;&lt;br&gt;kein separater Server." vertex="1">
+                    <mxGeometry height="220" width="240" x="775" y="2370" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-146" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;spacing=10;arcSize=6;" value="&lt;b&gt;&amp;lt;&amp;lt;external library&amp;gt;&amp;gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;OpcUaManager&lt;/b&gt;&lt;br&gt;Python-Paket: opcua-manager&lt;br&gt;&lt;br&gt;OpcUaClient&lt;br&gt;ConnectionConfig, MonitoredItem&lt;br&gt;&lt;br&gt;Im Backend-Prozess importiert;&lt;br&gt;kein separater Server." vertex="1">
+                    <mxGeometry height="220" width="240" x="1250" y="2370" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-153" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="measurement_manager" vertex="1">
+                    <mxGeometry height="220" width="160" x="680" y="1089" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-measurement-manager" parent="JJKGk28lVjGAUk6_W8rv-153" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;MeasurementManager&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;__init__&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;measurement_buffer&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;start_up_tracker&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;execute_measurement&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;process_measurement&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;_export_measurements&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;_add_axis_values&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;retry_measurement&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;discover_trackers&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="200" width="160" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-156" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="job_manager" vertex="1">
+                    <mxGeometry height="200" width="160" x="1530.0000000000005" y="1092" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-job-manager" parent="JJKGk28lVjGAUk6_W8rv-156" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;JobStateMachine&lt;/b&gt;&lt;br&gt;&lt;b&gt;JobManager&lt;/b&gt;&lt;br&gt;__init__, on_program_started&lt;br&gt;create_job, publish&lt;br&gt;on_measurement_finished&lt;br&gt;add_measurement&lt;br&gt;on_program_finished&lt;br&gt;finish_job, get_job_data" vertex="1">
+                    <mxGeometry height="168" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-157" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="event_bus" vertex="1">
+                    <mxGeometry height="200" width="160" x="1190" y="1089" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-event-bus" parent="JJKGk28lVjGAUk6_W8rv-157" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;EventBus&lt;/b&gt;&lt;br&gt;__init__&lt;br&gt;subscribe&lt;br&gt;unsubscribe&lt;br&gt;publish" vertex="1">
+                    <mxGeometry height="168" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-158" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="nc_handshake_controller" vertex="1">
+                    <mxGeometry height="230" width="160" x="1360" y="1089" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-nc-handshake" parent="JJKGk28lVjGAUk6_W8rv-158" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;NCState&lt;/b&gt;&lt;br&gt;&lt;b&gt;NCHandshakeController&lt;/b&gt;&lt;br&gt;__init__, establish_connection&lt;br&gt;close_connection&lt;br&gt;_on_request_changed&lt;br&gt;_handle_request_changed&lt;br&gt;_read_custom_nodes&lt;br&gt;_on_measurement_finished&lt;br&gt;_signal_result_ready&lt;br&gt;_complete_handshake&lt;br&gt;_on_ack_timeout&lt;br&gt;_cancel_ack_timeout&lt;br&gt;_on_measurement_failed&lt;br&gt;_set_state" vertex="1">
+                    <mxGeometry height="198" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-159" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="logger_service" vertex="1">
+                    <mxGeometry height="240" width="160" x="1700" y="1092" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-logger-service" parent="JJKGk28lVjGAUk6_W8rv-159" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;LoggerService&lt;/b&gt;&lt;br&gt;__init__, _register_subscriptions&lt;br&gt;on_program_started, on_program_finished&lt;br&gt;on_job_started, on_job_finished&lt;br&gt;on_tracker_ready, on_tracker_not_ready&lt;br&gt;on_nc_connected, on_nc_disconnected&lt;br&gt;on_measurement_started, on_measurement_finished&lt;br&gt;on_measurement_failed, on_measurement_requested&lt;br&gt;on_system_ready" vertex="1">
+                    <mxGeometry height="208" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-160" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=40;" value="coordinate_transformation&lt;br&gt;_service" vertex="1">
+                    <mxGeometry height="210" width="160" x="850" y="1089" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-coordinate-transformation" parent="JJKGk28lVjGAUk6_W8rv-160" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;CoordinateTransformation&lt;/b&gt;&lt;br&gt;tracker_from_nc&lt;br&gt;synthetic_observations&lt;br&gt;&lt;b&gt;CoordinateTransformationService&lt;/b&gt;&lt;br&gt;__init__, from_config&lt;br&gt;transformation&lt;br&gt;_transpose(matrix)" vertex="1">
+                    <mxGeometry height="168" width="160" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-161" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="export_service" vertex="1">
+                    <mxGeometry height="200" width="160" x="1020" y="1089" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-export-service" parent="JJKGk28lVjGAUk6_W8rv-161" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;ExportService&lt;/b&gt;&lt;br&gt;export_csv&lt;br&gt;export_excel&lt;br&gt;export_parquet&lt;br&gt;export_json&lt;br&gt;_drop_and_sort_cols&lt;br&gt;_timestamp_to_datetime" vertex="1">
+                    <mxGeometry height="168" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-162" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="persistence_service" vertex="1">
+                    <mxGeometry height="200" width="160" x="1880" y="1091" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-persistence-service" parent="JJKGk28lVjGAUk6_W8rv-162" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;PersistenceService&lt;/b&gt;&lt;br&gt;__init__&lt;br&gt;on_job_started&lt;br&gt;on_job_finished&lt;br&gt;save_job&lt;br&gt;save_event&lt;br&gt;load_settings&lt;br&gt;save_settings" vertex="1">
+                    <mxGeometry height="168" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-163" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="tracker_adapter" vertex="1">
+                    <mxGeometry height="250" width="160" x="810" y="1540" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-tracker-adapter" parent="JJKGk28lVjGAUk6_W8rv-163" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;LaserTrackerAdapter&lt;/b&gt;&lt;br&gt;connect, findTracker&lt;br&gt;initialize, measure&lt;br&gt;get_temperature, position_to&lt;br&gt;set_orientation, set_transformation&lt;br&gt;disconnect, get_state&lt;br&gt;is_ready, register_callback" vertex="1">
+                    <mxGeometry height="218" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-164" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="sdk_wrapper" vertex="1">
+                    <mxGeometry height="268" width="170" x="810" y="1847" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-sdk-wrapper" parent="JJKGk28lVjGAUk6_W8rv-164" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;LeicaSDKWrapper&lt;/b&gt;&lt;br&gt;__init__, _find_lmf_directory&lt;br&gt;_init_pythonnet_runtime&lt;br&gt;_set_state, get_state, is_ready&lt;br&gt;connect, initialize, measure&lt;br&gt;position_to, set_orientation&lt;br&gt;set_transformation, get_temperature&lt;br&gt;disconnect, register_callback&lt;br&gt;_notify_callbacks&lt;br&gt;_on_dro_position_changed&lt;br&gt;_on_measurement_arrived&lt;br&gt;_on_status_changed&lt;br&gt;findTracker, startMeasurement&lt;br&gt;stopMeasurement, changeMeasProfile" vertex="1">
+                    <mxGeometry height="278" width="170" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-165" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="states" vertex="1">
+                    <mxGeometry height="200" width="160" x="1010" y="1540" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-states" parent="JJKGk28lVjGAUk6_W8rv-165" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;TrackerState (Enum)&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="158" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-166" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="nc_communications&lt;br&gt;_adapter" vertex="1">
+                    <mxGeometry height="200" width="160" x="1290" y="1550" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-nc-communications-adapter" parent="JJKGk28lVjGAUk6_W8rv-166" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;NCCommunicationsAdapter&lt;/b&gt;&lt;br&gt;connect, disconnect&lt;br&gt;subscribe&lt;br&gt;read, write&lt;br&gt;is_connected&lt;br&gt;read_node&lt;br&gt;browse_nodes, node_metadata" vertex="1">
+                    <mxGeometry height="168" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-167" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="opcua_manager_adapter" vertex="1">
+                    <mxGeometry height="290" width="160" x="1290" y="1805" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-opcua-manager-adapter" parent="JJKGk28lVjGAUk6_W8rv-167" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;OpcUaManagerAdapter&lt;/b&gt;&lt;br&gt;__init__, _register_default_items&lt;br&gt;connect, disconnect, read, write&lt;br&gt;_write_byte, subscribe, is_connected&lt;br&gt;_read_raw_node, _format_node&lt;br&gt;read_node&lt;br&gt;browse_nodes, _browse_nodes&lt;br&gt;node_metadata, _node_metadata&lt;br&gt;get_tcp_position, _read_axis_values&lt;br&gt;get_measurement_system_1_setpoint&lt;br&gt;get_measurement_system_2_setpoint&lt;br&gt;get_measurement_system_1_actual&lt;br&gt;get_measurement_system_2_actual&lt;br&gt;get_driving_torque" vertex="1">
+                    <mxGeometry height="258" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-168" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="models" vertex="1">
+                    <mxGeometry height="200" width="160" x="1470" y="1550" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-models" parent="JJKGk28lVjGAUk6_W8rv-168" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;Point6D&lt;/b&gt;&lt;br&gt;&lt;b&gt;MeasurementSystemValues&lt;/b&gt;&lt;br&gt;&lt;b&gt;AxisValues&lt;/b&gt;&lt;br&gt;&lt;b&gt;MeasurementRequestData&lt;/b&gt;&lt;br&gt;&lt;b&gt;CustomOpcNode&lt;/b&gt;: node_is_valid&lt;br&gt;&lt;b&gt;CustomOpcNodes&lt;/b&gt;: names_are_unique" vertex="1">
+                    <mxGeometry height="158" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-169" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="configuration_service" vertex="1">
+                    <mxGeometry height="300" width="160" x="1670" y="1550" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-configuration-service" parent="JJKGk28lVjGAUk6_W8rv-169" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;ConfigurationService&lt;/b&gt;&lt;br&gt;load_opc_config, load_tracker_config&lt;br&gt;load_opc_nodes, load_measurement_config&lt;br&gt;load_export_config&lt;br&gt;load_coordinate_transformation_config&lt;br&gt;resolve_project_path, _load_json&lt;br&gt;Modulfunktionen:&lt;br&gt;_default_measurement_config&lt;br&gt;load_opc_config, load_tracker_config&lt;br&gt;load_opc_nodes, load_measurement_config&lt;br&gt;load_export_config&lt;br&gt;load_coordinate_transformation_config&lt;br&gt;resolve_project_path" vertex="1">
+                    <mxGeometry height="268" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-170" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="configuration_editor" vertex="1">
+                    <mxGeometry height="340" width="160" x="1870" y="1550" as="geometry"/>
+                </mxCell>
+                <mxCell id="arch-content-configuration-editor" parent="JJKGk28lVjGAUk6_W8rv-170" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;ConfigurationModel&lt;/b&gt;&lt;br&gt;Translation, TransformationConfiguration&lt;br&gt;rotation_is_valid&lt;br&gt;ExportFormats, ExportConfiguration&lt;br&gt;Capture, MeasurementConfiguration&lt;br&gt;Credentials, Connection&lt;br&gt;options_are_valid&lt;br&gt;OpcConfiguration, HandshakeNodes&lt;br&gt;TcpNodes, AxisNode&lt;br&gt;OpcNodes, nodes_are_valid&lt;br&gt;TrackerConfiguration&lt;br&gt;ConfigurationEditError: __init__&lt;br&gt;&lt;b&gt;ConfigurationEditor&lt;/b&gt;&lt;br&gt;__init__, _path, _validated&lt;br&gt;read, all, save" vertex="1">
+                    <mxGeometry height="308" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;arcSize=4;" value="Python Application&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Steuert Tracker- und NC-gestützte Messungen.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="1350" width="1670" x="4060" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;arcSize=7;" value="Device Layer&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Kapselt Gerätezugriff, Protokolle und Konfiguration.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="680" width="1340" x="4200" y="900" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;" value="GUI Layer&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Oberfläche für Messung, Einrichtung und Auswertung.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="130" width="950" x="4340" y="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="OPCUA Connection Setup&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Richtet die Verbindung zur NC über OPC UA ein.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="85" width="120" x="4910" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Lasertracer Connection Setup&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Richtet die Verbindung zum Lasertracker ein.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="85" width="120" x="4730" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Measurment Viewer &amp;amp; Export&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Zeigt Messungen und verwaltet deren Export.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="85" width="120" x="4550" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Diagnostics / Logging&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Zeigt Statusmeldungen und Protokolle.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="85" width="120" x="5080" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;arcSize=7;" value="&lt;div&gt;Workflow Engine Layer&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Orchestriert Messabläufe, Ereignisse und Ausgaben.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="430" width="1580" x="4110" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-123" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="NC&lt;div&gt;Generator\ Program starter&lt;/div&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Startet und steuert NC-Programme.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="85" width="120" x="4381.66" y="305" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-153" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="measurement_manager" vertex="1">
+                    <mxGeometry height="248" width="160" x="4120" y="479" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-measurement-manager" parent="clone2-JJKGk28lVjGAUk6_W8rv-153" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;font style=&quot;font-size: 8px; color: rgb(85, 85, 85);&quot;&gt;Koordiniert Positionierung, Messung und Messpuffer.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="228" width="160" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-156" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=20;" value="job_manager" vertex="1">
+                    <mxGeometry height="228" width="160" x="4290" y="480" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-job-manager" parent="clone2-JJKGk28lVjGAUk6_W8rv-156" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;br&gt;&lt;font style=&quot;font-size: 8px; color: rgb(85, 85, 85);&quot;&gt;Verwaltet Messjobs und deren Lebenszyklus.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="196" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-157" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="event_bus" vertex="1">
+                    <mxGeometry height="228" width="160" x="4460" y="479" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-event-bus" parent="clone2-JJKGk28lVjGAUk6_W8rv-157" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;br&gt;&lt;font style=&quot;font-size: 8px; color: rgb(85, 85, 85);&quot;&gt;Verteilt Ereignisse zwischen Komponenten.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="196" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-158" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="nc_handshake_controller" vertex="1">
+                    <mxGeometry height="258" width="160" x="4630" y="479" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-nc-handshake" parent="clone2-JJKGk28lVjGAUk6_W8rv-158" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;br&gt;&lt;font style=&quot;font-size: 8px; color: rgb(85, 85, 85);&quot;&gt;Verarbeitet NC-Anforderungen und quittiert Messungen.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="226" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-159" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="logger_service" vertex="1">
+                    <mxGeometry height="268" width="160" x="4800" y="479" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-logger-service" parent="clone2-JJKGk28lVjGAUk6_W8rv-159" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;br&gt;&lt;font style=&quot;font-size: 8px; color: rgb(85, 85, 85);&quot;&gt;Protokolliert Programm-, Geräte- und Messereignisse.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="236" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-160" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=40;" value="coordinate_transformation&lt;br&gt;_service" vertex="1">
+                    <mxGeometry height="238" width="160" x="4970" y="479" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-coordinate-transformation" parent="clone2-JJKGk28lVjGAUk6_W8rv-160" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;br&gt;&lt;font style=&quot;font-size: 8px; color: rgb(85, 85, 85);&quot;&gt;Konfiguriert die NC-zu-Tracker-Transformation.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="196" width="160" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-161" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="export_service" vertex="1">
+                    <mxGeometry height="228" width="160" x="5140" y="479" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-export-service" parent="clone2-JJKGk28lVjGAUk6_W8rv-161" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;font style=&quot;font-size: 8px; color: rgb(85, 85, 85);&quot;&gt;Exportiert Messdaten in konfigurierte Formate.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="196" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-162" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="persistence_service" vertex="1">
+                    <mxGeometry height="228" width="160" x="5320" y="481" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-persistence-service" parent="clone2-JJKGk28lVjGAUk6_W8rv-162" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;br&gt;&lt;font style=&quot;font-size: 8px; color: rgb(85, 85, 85);&quot;&gt;Speichert Jobs, Ereignisse und Einstellungen.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="196" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-163" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="tracker_adapter&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Definiert die gemeinsame Tracker-Schnittstelle.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="278" width="160" x="4250" y="930" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-tracker-adapter" parent="clone2-JJKGk28lVjGAUk6_W8rv-163" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;LaserTrackerAdapter&lt;/b&gt;&lt;br&gt;connect, findTracker&lt;br&gt;initialize, measure&lt;br&gt;get_temperature, position_to&lt;br&gt;set_orientation, set_transformation&lt;br&gt;disconnect, get_state&lt;br&gt;is_ready, register_callback&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Definiert die gemeinsame Tracker-Schnittstelle.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="246" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-164" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="sdk_wrapper&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Bindet das Leica LMF SDK und seine Funktionen an.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="338" width="170" x="4250" y="1195" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-sdk-wrapper" parent="clone2-JJKGk28lVjGAUk6_W8rv-164" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;LeicaSDKWrapper&lt;/b&gt;&lt;br&gt;__init__, _find_lmf_directory&lt;br&gt;_init_pythonnet_runtime&lt;br&gt;_set_state, get_state, is_ready&lt;br&gt;connect, initialize, measure&lt;br&gt;position_to, set_orientation&lt;br&gt;set_transformation, get_temperature&lt;br&gt;disconnect, register_callback&lt;br&gt;_notify_callbacks&lt;br&gt;_on_dro_position_changed&lt;br&gt;_on_measurement_arrived&lt;br&gt;_on_status_changed&lt;br&gt;findTracker, startMeasurement&lt;br&gt;stopMeasurement, changeMeasProfile&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Bindet das Leica LMF SDK und seine Funktionen an.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="306" width="170" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-165" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="states&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Beschreibt den Zustand des Trackers.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="228" width="160" x="4450" y="930" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-states" parent="clone2-JJKGk28lVjGAUk6_W8rv-165" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;TrackerState (Enum)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Beschreibt den Zustand des Trackers.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="186" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-166" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="nc_communications&lt;br&gt;_adapter&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Definiert den einheitlichen Zugriff auf NC-Kommunikation.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="228" width="160" x="4730" y="940" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-nc-communications-adapter" parent="clone2-JJKGk28lVjGAUk6_W8rv-166" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;NCCommunicationsAdapter&lt;/b&gt;&lt;br&gt;connect, disconnect&lt;br&gt;subscribe&lt;br&gt;read, write&lt;br&gt;is_connected&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Definiert einheitlichen Zugriff auf NC-Kommunikation.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="196" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-167" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="opcua_manager_adapter&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Übersetzt Aufrufe in OPC-UA-Manager-Operationen.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="318" width="160" x="4730" y="1195" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-opcua-manager-adapter" parent="clone2-JJKGk28lVjGAUk6_W8rv-167" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;OpcUaManagerAdapter&lt;/b&gt;&lt;br&gt;__init__, _register_default_items&lt;br&gt;connect, disconnect, read, write&lt;br&gt;_write_byte, subscribe, is_connected&lt;br&gt;_read_raw_node, _format_node&lt;br&gt;get_tcp_position, _read_axis_values&lt;br&gt;get_measurement_system_1_setpoint&lt;br&gt;get_measurement_system_2_setpoint&lt;br&gt;get_measurement_system_1_actual&lt;br&gt;get_measurement_system_2_actual&lt;br&gt;get_driving_torque&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Übersetzt Aufrufe in OPC-UA-Manager-Operationen.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="286" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-168" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="models&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Modelle für Messpunkte, Achsen und Anforderungen.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="228" width="160" x="4910" y="940" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-models" parent="clone2-JJKGk28lVjGAUk6_W8rv-168" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;Point6D&lt;/b&gt;&lt;br&gt;&lt;b&gt;MeasurementSystemValues&lt;/b&gt;&lt;br&gt;&lt;b&gt;AxisValues&lt;/b&gt;&lt;br&gt;&lt;b&gt;MeasurementRequestData&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Modelle für Messpunkte, Achsen und Anforderungen.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="186" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-169" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="configuration_service&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Lädt Laufzeitkonfigurationen aus Dateien.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="328" width="160" x="5110" y="940" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-configuration-service" parent="clone2-JJKGk28lVjGAUk6_W8rv-169" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;ConfigurationService&lt;/b&gt;&lt;br&gt;load_opc_config, load_tracker_config&lt;br&gt;load_opc_nodes, load_measurement_config&lt;br&gt;load_export_config&lt;br&gt;load_coordinate_transformation_config&lt;br&gt;resolve_project_path, _load_json&lt;br&gt;Modulfunktionen:&lt;br&gt;_default_measurement_config&lt;br&gt;load_opc_config, load_tracker_config&lt;br&gt;load_opc_nodes, load_measurement_config&lt;br&gt;load_export_config&lt;br&gt;load_coordinate_transformation_config&lt;br&gt;resolve_project_path&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Lädt Laufzeitkonfigurationen aus Dateien.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="296" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-170" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="configuration_editor&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Validiert, liest und speichert Konfigurationen.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="368" width="160" x="5310" y="940" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-arch-content-configuration-editor" parent="clone2-JJKGk28lVjGAUk6_W8rv-170" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;spacingTop=2;overflow=hidden;whiteSpace=wrap;html=1;fontSize=9;" value="&lt;b&gt;ConfigurationModel&lt;/b&gt;&lt;br&gt;Translation, TransformationConfiguration&lt;br&gt;rotation_is_valid&lt;br&gt;ExportFormats, ExportConfiguration&lt;br&gt;Capture, MeasurementConfiguration&lt;br&gt;Credentials, Connection&lt;br&gt;options_are_valid&lt;br&gt;OpcConfiguration, HandshakeNodes&lt;br&gt;TcpNodes, AxisNode&lt;br&gt;OpcNodes, nodes_are_valid&lt;br&gt;TrackerConfiguration&lt;br&gt;ConfigurationEditError: __init__&lt;br&gt;&lt;b&gt;ConfigurationEditor&lt;/b&gt;&lt;br&gt;__init__, _path, _validated&lt;br&gt;read, all, save&lt;br&gt;&lt;font style=&quot;font-size:8px;color:#555555;&quot;&gt;Validiert, liest und speichert Konfigurationen.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="336" width="160" y="32" as="geometry"/>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-113" edge="1" parent="1" source="clone2-JJKGk28lVjGAUk6_W8rv-164" style="endArrow=block;endSize=16;endFill=0;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="clone2-JJKGk28lVjGAUk6_W8rv-163" value="">
+                    <mxGeometry relative="1" width="160" as="geometry">
+                        <Array as="points"/>
+                        <mxPoint x="4330" y="1154" as="sourcePoint"/>
+                        <mxPoint x="4330" y="1125" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-114" edge="1" parent="1" source="clone2-JJKGk28lVjGAUk6_W8rv-153" style="endArrow=open;endSize=12;dashed=1;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="clone2-JJKGk28lVjGAUk6_W8rv-163" value="">
+                    <mxGeometry relative="1" width="160" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="4200" y="790"/>
+                        </Array>
+                        <mxPoint x="3980" y="770" as="sourcePoint"/>
+                        <mxPoint x="4330" y="917" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-120" edge="1" parent="1" source="clone2-JJKGk28lVjGAUk6_W8rv-167" style="endArrow=block;endSize=16;endFill=0;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="clone2-JJKGk28lVjGAUk6_W8rv-166" value="">
+                    <mxGeometry relative="1" width="160" as="geometry">
+                        <Array as="points"/>
+                        <mxPoint x="4810" y="1220" as="sourcePoint"/>
+                        <mxPoint x="4810" y="1112" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="clone2-JJKGk28lVjGAUk6_W8rv-121" edge="1" parent="1" source="clone2-JJKGk28lVjGAUk6_W8rv-158" style="endArrow=open;endSize=12;dashed=1;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="clone2-JJKGk28lVjGAUk6_W8rv-166" value="">
+                    <mxGeometry relative="1" width="160" x="0.6966" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="4710" y="820"/>
+                        </Array>
+                        <mxPoint x="4730" y="680" as="sourcePoint"/>
+                        <mxPoint x="4810" y="930" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="omViSYOVo7r4P0wDlA03-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=8;arcSize=4;" value="&lt;b&gt;API Layer / web_api_layer&lt;/b&gt; - HTTP-Schnittstelle, gemeinsame Geraetesession und API-Datenmodelle" vertex="1">
+                    <mxGeometry height="970" width="1580" x="4020" y="-980" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-web-api" parent="omViSYOVo7r4P0wDlA03-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=none;" value="&lt;b&gt;web_api.py | ASGI-Einstiegspunkt&lt;/b&gt;&lt;br&gt;app = create_app()&lt;br&gt;Uvicorn: leica_laser_tracker.web_api_layer.web_api:app&lt;br&gt;Erzeugt die Anwendung, verbindet noch keine Geraete." vertex="1">
+                    <mxGeometry height="115" width="460" x="20" y="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-app-factory" parent="omViSYOVo7r4P0wDlA03-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=none;" value="&lt;b&gt;app_factory.py | create_app()&lt;/b&gt;&lt;br&gt;Baut FastAPI auf; erzeugt je Anwendung eine gemeinsame&lt;br&gt;TrackerSession, OverviewLogHandler, ConfigurationEditor.&lt;br&gt;&lt;br&gt;&lt;b&gt;HTTP-Routen&lt;/b&gt;&lt;br&gt;GET /api/status und /api/overview&lt;br&gt;POST /api/tracker/connect und /disconnect&lt;br&gt;POST /api/nc/connect und /disconnect&lt;br&gt;GET / POST / DELETE /api/measurements&lt;br&gt;POST /api/program/start und /stop&lt;br&gt;GET / DELETE /api/files/{filename}&lt;br&gt;GET /api/configurations&lt;br&gt;PUT /api/configurations/{name}&lt;br&gt;&lt;br&gt;&lt;b&gt;Ausfuehrung und Fehler&lt;/b&gt;&lt;br&gt;command() delegiert an session.run().&lt;br&gt;SessionError / ConfigurationEditError werden JSON-Fehler;&lt;br&gt;unerwartete Befehlsfehler werden geloggt und HTTP 500.&lt;br&gt;&lt;br&gt;&lt;b&gt;Lebenszyklus und lokaler Zugriff&lt;/b&gt;&lt;br&gt;lifespan(): Log-Handler registrieren; beim Beenden&lt;br&gt;session.close(), Handler entfernen, Log-Level restaurieren.&lt;br&gt;Hosts: localhost / 127.0.0.1; Origin-/Fetch-Site-Pruefung&lt;br&gt;bei schreibenden Requests. Keine Benutzeranmeldung.&lt;br&gt;Konfigurationslesen per asyncio.to_thread(editor.all)." vertex="1">
+                    <mxGeometry height="475" width="460" x="20" y="205" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-log-handler" parent="omViSYOVo7r4P0wDlA03-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=none;" value="&lt;b&gt;overview_log_handler.py | OverviewLogHandler&lt;/b&gt;&lt;br&gt;logging.Handler: maximal 300 Eintraege ab INFO im RAM.&lt;br&gt;emit(): ID, UTC-Zeit, Level, Quelle, Text und Exceptions.&lt;br&gt;Filtert uvicorn.access, httpx und httpcore.&lt;br&gt;_redact(): maskiert Werte von Umgebungsvariablen mit&lt;br&gt;PASSWORD / TOKEN / SECRET / API_KEY im Namen.&lt;br&gt;entries(): geschuetzte Kopien, erneut maskiert.&lt;br&gt;Liefert Logs fuer /api/overview; schreibt keine Logdatei." vertex="1">
+                    <mxGeometry height="195" width="460" x="20" y="725" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-tracker-session" parent="omViSYOVo7r4P0wDlA03-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=none;" value="&lt;b&gt;tracker_session.py | TrackerSession&lt;/b&gt;&lt;br&gt;Zentrale Zustands- und Ablaufkoordination; verwendet&lt;br&gt;vorhandene Workflow-Klassen und Geraeteadapter.&lt;br&gt;&lt;br&gt;&lt;b&gt;Zustand und geordnete Befehle&lt;/b&gt;&lt;br&gt;Tracker, NC, Messmanager, Programm, EventBus, Ergebnisse.&lt;br&gt;run(): ThreadPoolExecutor mit genau einem Worker.&lt;br&gt;_command_lock: weiterer API-Befehl erhaelt HTTP 409.&lt;br&gt;_state_lock: schuetzt gemeinsame Zustandsdaten.&lt;br&gt;asyncio.shield(): laufende Operation trotz Request-Abbruch.&lt;br&gt;status(), _on_state_changed(): Zustand / ready / busy.&lt;br&gt;&lt;br&gt;&lt;b&gt;Verbindungen und manuelle Messung&lt;/b&gt;&lt;br&gt;connect / disconnect: Tracker erzeugen, initialisieren, trennen.&lt;br&gt;connect_nc / disconnect_nc: OPC-UA-Verbindung verwalten.&lt;br&gt;measure(): nur manuell und messbereit; delegiert an Manager.&lt;br&gt;_record_measurement(): IDs, Zeit, Koordinaten, Metadaten.&lt;br&gt;measurements(): neueste zuerst; clear_measurements():&lt;br&gt;nur RAM-Liste leeren, keine Exportdateien loeschen.&lt;br&gt;&lt;br&gt;&lt;b&gt;Automatische Programme und Transformation&lt;/b&gt;&lt;br&gt;start_program(): point_nc oder pose_nc; beide Geraete bereit.&lt;br&gt;EventBus + MeasurementManager + WorkerHandshakeController.&lt;br&gt;pose_nc: Transformation aktivieren, position_to_enabled=True.&lt;br&gt;_dispatch_nc_signal(): 0/1 im Worker; gleiche ausstehende&lt;br&gt;Signale je Controller nicht mehrfach einreihen.&lt;br&gt;_measure_nc(): retry_measurement() und Ergebnis erfassen.&lt;br&gt;stop_program(): Handshake/NC beenden, manuell fortsetzen;&lt;br&gt;NC vor weiterem Lauf neu verbinden. Transformation resetten;&lt;br&gt;bei Reset-Fehler requires_reconnect, nicht mehr ready.&lt;br&gt;&lt;br&gt;&lt;b&gt;Dateien, Konfiguration und Aufraeumen&lt;/b&gt;&lt;br&gt;files / download / delete_file / _is_export_file: sichere Exporte.&lt;br&gt;Loeschen und save_configuration() nur voll getrennt.&lt;br&gt;close(): disconnect_all() im Worker, dann Executor beenden." vertex="1">
+                    <mxGeometry height="585" width="510" x="530" y="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-worker-handshake" parent="omViSYOVo7r4P0wDlA03-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=none;" value="&lt;b&gt;worker_handshake_controller.py&lt;/b&gt;&lt;br&gt;&lt;b&gt;WorkerHandshakeController : NCHandshakeController&lt;/b&gt;&lt;br&gt;Erbt die Handshake-Logik aus dem Workflow Engine Layer.&lt;br&gt;_on_request_changed(): leitet den NC-Callback ueber dispatch&lt;br&gt;an TrackerSession._dispatch_nc_signal() weiter, statt ihn&lt;br&gt;direkt im Callback-Thread zu verarbeiten.&lt;br&gt;Basisklasse erhaelt den Pfad output_data/failed_poses.csv.&lt;br&gt;&lt;br&gt;&lt;b&gt;Automatischer Ablauf&lt;/b&gt;&lt;br&gt;ncuFunHsReq -&gt; Dispatch -&gt; gemeinsamer Worker -&gt;&lt;br&gt;Handshake -&gt; EventBus.MEASUREMENT_REQUESTED -&gt;&lt;br&gt;TrackerSession._measure_nc() -&gt; MeasurementManager." vertex="1">
+                    <mxGeometry height="235" width="510" x="530" y="685" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-models" parent="omViSYOVo7r4P0wDlA03-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=none;" value="&lt;b&gt;models.py | Pydantic-Modelle&lt;/b&gt;&lt;br&gt;API-Datenvertraege: Validierung, JSON und OpenAPI.&lt;br&gt;&lt;br&gt;&lt;b&gt;TrackerStatus&lt;/b&gt;: Zustand, Verbindungen, ready / busy,&lt;br&gt;Trennbarkeit, Programm, Handshake, requires_reconnect.&lt;br&gt;&lt;b&gt;MeasurementResult&lt;/b&gt;: ID, Zeit, Modus, X/Y/Z, Einheit,&lt;br&gt;Praezision, Trigger, Pose-/Target-ID, Details.&lt;br&gt;&lt;b&gt;LogEntry&lt;/b&gt;: ID, Zeit, Level, Quelle, Nachricht.&lt;br&gt;&lt;b&gt;ProgramRequest&lt;/b&gt;: mode = point_nc | pose_nc.&lt;br&gt;&lt;b&gt;ConfigurationWriteRequest&lt;/b&gt;: data + version;&lt;br&gt;version: genau 64 kleine Hexadezimalzeichen.&lt;br&gt;&lt;br&gt;Verwendet von HTTP-Schicht, Session und Log-Handler.&lt;br&gt;Keine Geraetesteuerung; fachliche Konfigurationspruefung&lt;br&gt;und Speicherung erfolgen im ConfigurationEditor." vertex="1">
+                    <mxGeometry height="275" width="470" x="1090" y="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-device-factories" parent="omViSYOVo7r4P0wDlA03-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=none;" value="&lt;b&gt;device_factories.py | Adapter-Erzeugung&lt;/b&gt;&lt;br&gt;create_tracker(): LeicaSDKWrapper erzeugen.&lt;br&gt;create_nc_adapter(): .env und OpcUaManager/.env laden;&lt;br&gt;OpcUaManagerAdapter erzeugen.&lt;br&gt;Konkrete Adapter erst innerhalb der Funktionen importieren.&lt;br&gt;Noch kein Verbindungsaufbau; dieser folgt in der Session.&lt;br&gt;Factories sind austauschbar, z. B. fuer Hardware-Mocks." vertex="1">
+                    <mxGeometry height="160" width="470" x="1090" y="365" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-export-paths" parent="omViSYOVo7r4P0wDlA03-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=none;" value="&lt;b&gt;export_paths.py | Exportpfade&lt;/b&gt;&lt;br&gt;create_export_path(prefix): Verzeichnis output_data anlegen,&lt;br&gt;Pfad prefix_HH-MM-SS.csv mit lokaler Uhrzeit erzeugen.&lt;br&gt;EXPORT_EXTENSIONS: .csv / .xlsx / .parquet / .json.&lt;br&gt;Session: nur regulaere, nicht versteckte Dateien im Export-&lt;br&gt;verzeichnis; keine Symlinks oder Pfad-Trennzeichen im Namen.&lt;br&gt;Schreibt selbst keine Messdaten: dafuer ExportService." vertex="1">
+                    <mxGeometry height="140" width="470" x="1090" y="570" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-session-error" parent="omViSYOVo7r4P0wDlA03-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=12;fillColor=none;" value="&lt;b&gt;session_error.py | SessionError(Exception)&lt;/b&gt;&lt;br&gt;Erwartete Fehler mit detail und status_code;&lt;br&gt;z. B. 409 Konflikt, 404 Datei fehlt, 503 Geraetefehler.&lt;br&gt;Session wirft Fehler; App-Factory erzeugt JSON-Antwort." vertex="1">
+                    <mxGeometry height="95" width="470" x="1090" y="755" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-init" parent="omViSYOVo7r4P0wDlA03-1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=12;fillColor=none;" value="&lt;b&gt;__init__.py&lt;/b&gt;: leere Paketdatei, keine Initialisierungslogik." vertex="1">
+                    <mxGeometry height="45" width="470" x="1090" y="875" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-flow-web-app" edge="1" parent="omViSYOVo7r4P0wDlA03-1" source="api-web-api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=10;labelBackgroundColor=#ffffff;" target="api-app-factory" value="create_app()">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-flow-app-session" edge="1" parent="omViSYOVo7r4P0wDlA03-1" source="api-app-factory" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;exitX=1;exitY=0.35;entryX=0;entryY=0.55;fontSize=10;labelBackgroundColor=#ffffff;" target="api-tracker-session" value="run()">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-flow-app-logs" edge="1" parent="omViSYOVo7r4P0wDlA03-1" source="api-app-factory" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=10;labelBackgroundColor=#ffffff;" target="api-log-handler" value="entries() / lifespan">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-flow-session-worker" edge="1" parent="omViSYOVo7r4P0wDlA03-1" source="api-tracker-session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;startArrow=open;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=10;labelBackgroundColor=#ffffff;" target="api-worker-handshake" value="Controller / Signal-Dispatch">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-flow-session-factories" edge="1" parent="omViSYOVo7r4P0wDlA03-1" source="api-tracker-session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;dashed=1;exitX=1;exitY=0.68;entryX=0;entryY=0.5;fontSize=10;labelBackgroundColor=#ffffff;" target="api-device-factories" value="erzeugt">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-flow-session-exports" edge="1" parent="omViSYOVo7r4P0wDlA03-1" source="api-tracker-session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;dashed=1;exitX=1;exitY=0.95;entryX=0;entryY=0.25;fontSize=10;labelBackgroundColor=#ffffff;" target="api-export-paths" value="Pfad">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-flow-gui" edge="1" parent="1" source="JJKGk28lVjGAUk6_W8rv-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.516;exitY=1.001;exitDx=0;exitDy=0;exitPerimeter=0;" target="api-compact-layer" value="HTTP / JSON">
+                    <mxGeometry relative="1" x="-0.3886" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1430.8" y="170"/>
+                            <mxPoint x="1430.8" y="170"/>
+                        </Array>
+                        <mxPoint x="1430" y="10" as="sourcePoint"/>
+                        <mxPoint x="1439.5" y="580" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="api-compact-layer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;arcSize=5;" value="API Layer / web_api_layer" vertex="1">
+                    <mxGeometry height="470" width="1610" x="640" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-app" parent="api-compact-layer" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="app_factory.py" vertex="1">
+                    <mxGeometry height="283.28767123287673" width="295.5063291139241" x="20.37974683544304" y="25.753424657534246" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-app-content" parent="api-compact-app" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;create_app&lt;/b&gt;&lt;br&gt;lifespan, local_requests&lt;br&gt;session_error, configuration_error&lt;br&gt;command&lt;br&gt;configurations, save_configuration&lt;br&gt;status, overview&lt;br&gt;download, delete_file&lt;br&gt;connect, disconnect&lt;br&gt;connect_nc, disconnect_nc&lt;br&gt;browse_nc_nodes, inspect_nc_node&lt;br&gt;measurements&lt;br&gt;start_program, stop_program&lt;br&gt;measure, clear_measurements" vertex="1">
+                    <mxGeometry height="263.9726027397261" width="295.5063291139241" y="19.31506849315069" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-session" parent="api-compact-layer" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="tracker_session.py" vertex="1">
+                    <mxGeometry height="283.28767123287673" width="295.5063291139241" x="336.26582278481015" y="25.753424657534246" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-session-content" parent="api-compact-session" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;TrackerSession&lt;/b&gt;&lt;br&gt;__init__, files, _is_export_file&lt;br&gt;download, delete_file&lt;br&gt;_new_manual_manager, status&lt;br&gt;measurements, _on_state_changed, run&lt;br&gt;connect, disconnect, measure&lt;br&gt;_record_measurement&lt;br&gt;_dispatch_nc_signal, _measure_nc&lt;br&gt;start_program, stop_program&lt;br&gt;_reset_transformation, clear_measurements&lt;br&gt;connect_nc, disconnect_nc, disconnect_all&lt;br&gt;browse_nc_nodes, inspect_nc_node&lt;br&gt;_require_nc_browser&lt;br&gt;save_configuration, close" vertex="1">
+                    <mxGeometry height="263.9726027397261" width="295.5063291139241" y="19.31506849315069" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-models" parent="api-compact-layer" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="models.py" vertex="1">
+                    <mxGeometry height="283.28767123287673" width="295.5063291139241" x="652.1518987341773" y="25.753424657534246" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-models-content" parent="api-compact-models" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;TrackerStatus&lt;/b&gt;&lt;br&gt;&lt;b&gt;MeasurementResult&lt;/b&gt;&lt;br&gt;&lt;b&gt;LogEntry&lt;/b&gt;&lt;br&gt;&lt;b&gt;ProgramRequest&lt;/b&gt;&lt;br&gt;&lt;b&gt;ConfigurationWriteRequest&lt;/b&gt;&lt;br&gt;&lt;b&gt;OpcNodeRequest&lt;/b&gt;: valid_node_id&lt;br&gt;&lt;b&gt;OpcBrowseRequest&lt;/b&gt;: valid_continuation" vertex="1">
+                    <mxGeometry height="263.9726027397261" width="295.5063291139241" y="19.31506849315069" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-handshake" parent="api-compact-layer" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="worker_handshake_controller.py" vertex="1">
+                    <mxGeometry height="283.28767123287673" width="295.5063291139241" x="968.0379746835445" y="25.753424657534246" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-handshake-content" parent="api-compact-handshake" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;WorkerHandshakeController&lt;/b&gt;&lt;br&gt;__init__&lt;br&gt;_on_request_changed" vertex="1">
+                    <mxGeometry height="263.9726027397261" width="295.5063291139241" y="19.31506849315069" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-logs" parent="api-compact-layer" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="overview_log_handler.py" vertex="1">
+                    <mxGeometry height="283.28767123287673" width="295.5063291139241" x="1283.9240506329115" y="25.753424657534246" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-logs-content" parent="api-compact-logs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;OverviewLogHandler&lt;/b&gt;&lt;br&gt;__init__&lt;br&gt;emit&lt;br&gt;_redact&lt;br&gt;entries" vertex="1">
+                    <mxGeometry height="263.9726027397261" width="295.5063291139241" y="19.31506849315069" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-web" parent="api-compact-layer" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="web_api.py" vertex="1">
+                    <mxGeometry height="115.89041095890414" width="295.5063291139241" x="20.37974683544304" y="328.35616438356163" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-web-content" parent="api-compact-web" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="app = create_app()" vertex="1">
+                    <mxGeometry height="96.57534246575344" width="295.5063291139241" y="19.315068493150694" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-factories" parent="api-compact-layer" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="device_factories.py" vertex="1">
+                    <mxGeometry height="115.89041095890414" width="295.5063291139241" x="336.26582278481015" y="328.35616438356163" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-factories-content" parent="api-compact-factories" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="create_tracker&lt;br&gt;create_nc_adapter" vertex="1">
+                    <mxGeometry height="96.57534246575344" width="295.5063291139241" y="19.315068493150694" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-exports" parent="api-compact-layer" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="export_paths.py" vertex="1">
+                    <mxGeometry height="115.89041095890414" width="295.5063291139241" x="652.1518987341773" y="328.35616438356163" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-exports-content" parent="api-compact-exports" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="create_export_path" vertex="1">
+                    <mxGeometry height="96.57534246575344" width="295.5063291139241" y="19.315068493150694" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-error" parent="api-compact-layer" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="session_error.py" vertex="1">
+                    <mxGeometry height="115.89041095890414" width="295.5063291139241" x="968.0379746835445" y="328.35616438356163" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-compact-error-content" parent="api-compact-error" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;whiteSpace=wrap;html=1;fontSize=12;" value="&lt;b&gt;SessionError&lt;/b&gt;&lt;br&gt;__init__" vertex="1">
+                    <mxGeometry height="96.57534246575344" width="295.5063291139241" y="19.315068493150694" as="geometry"/>
+                </mxCell>
+                <mxCell id="_kJkbNYt6Mzt6kCXXVrR-1" edge="1" parent="1" style="shape=link;html=1;" value="">
+                    <mxGeometry relative="1" width="100" as="geometry">
+                        <mxPoint x="430" y="130" as="sourcePoint"/>
+                        <mxPoint x="2510" y="130" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="_kJkbNYt6Mzt6kCXXVrR-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;Angular&lt;/font&gt;&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="30" width="60" x="410" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="_kJkbNYt6Mzt6kCXXVrR-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;Python Application&lt;/font&gt;&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="30" width="190" x="400" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="_kJkbNYt6Mzt6kCXXVrR-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;runs on port 4200 ...&amp;nbsp; &amp;nbsp;executable via FMS-Tools&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="30" width="420" x="510" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="_kJkbNYt6Mzt6kCXXVrR-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;api runs on port 8000 ... executable via FKC -Repository&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="30" width="420" x="590" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-dep-session-measurement" edge="1" parent="1" source="api-compact-session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;exitX=0;exitY=0.65;entryX=0.5;entryY=0;fontSize=10;labelBackgroundColor=#ffffff;" target="JJKGk28lVjGAUk6_W8rv-153" value="erstellt / steuert">
+                    <mxGeometry relative="1" x="0.6" y="-10" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="970" y="640"/>
+                            <mxPoint x="970" y="930"/>
+                            <mxPoint x="760" y="930"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="api-dep-session-event-bus" edge="1" parent="1" source="api-compact-session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;exitX=0;exitY=0.75;entryX=0.25;entryY=0;fontSize=10;labelBackgroundColor=#ffffff;" target="JJKGk28lVjGAUk6_W8rv-157" value="erstellt / subscribe / publish">
+                    <mxGeometry relative="1" x="0.6" y="-10" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="965" y="668.2"/>
+                            <mxPoint x="965" y="950"/>
+                            <mxPoint x="1230" y="950"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="api-dep-session-export" edge="1" parent="1" source="api-compact-session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;exitX=0;exitY=0.85;entryX=0.5;entryY=0;fontSize=10;labelBackgroundColor=#ffffff;" target="JJKGk28lVjGAUk6_W8rv-161" value="erstellt; an MeasurementManager">
+                    <mxGeometry relative="1" x="0.65" y="-10" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="960" y="696.5"/>
+                            <mxPoint x="960" y="970"/>
+                            <mxPoint x="1100" y="970"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="api-dep-session-transformation" edge="1" parent="1" source="api-compact-session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;exitX=0;exitY=0.95;entryX=0.5;entryY=0;fontSize=10;labelBackgroundColor=#ffffff;" target="JJKGk28lVjGAUk6_W8rv-160" value="from_config / CoordinateTransformation">
+                    <mxGeometry relative="1" x="0.65" y="10" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="958" y="724.9"/>
+                            <mxPoint x="958" y="990"/>
+                            <mxPoint x="930" y="990"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="api-dep-worker-handshake-base" edge="1" parent="1" source="api-compact-handshake" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endSize=16;endFill=0;exitX=0;exitY=0.75;entryX=0.5;entryY=0;fontSize=10;labelBackgroundColor=#ffffff;" target="JJKGk28lVjGAUk6_W8rv-158" value="erbt von">
+                    <mxGeometry relative="1" x="0.7051" y="-10" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1600" y="668.2"/>
+                            <mxPoint x="1600" y="1010"/>
+                            <mxPoint x="1440" y="1010"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="api-dep-worker-event-bus" edge="1" parent="1" source="api-compact-handshake-content" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;exitX=0;exitY=0.5;entryX=0.75;entryY=0;fontSize=10;labelBackgroundColor=#ffffff;exitDx=0;exitDy=0;" target="JJKGk28lVjGAUk6_W8rv-157" value="EventBus an Basisklasse">
+                    <mxGeometry relative="1" x="0.654" y="10" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1595" y="607.1"/>
+                            <mxPoint x="1595" y="990"/>
+                            <mxPoint x="1310" y="990"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ksHnqQjRsVcaAQfEquso-1" edge="1" parent="1" style="shape=link;html=1;" value="">
+                    <mxGeometry relative="1" width="100" as="geometry">
+                        <mxPoint x="430" y="2650" as="sourcePoint"/>
+                        <mxPoint x="2510" y="2650" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ksHnqQjRsVcaAQfEquso-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;Real hardware&lt;/font&gt;&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="30" width="150" x="425" y="2670" as="geometry"/>
+                </mxCell>
+                <mxCell id="external-library-legend" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;spacing=8;" value="&lt;b&gt;Externe Bibliotheken&lt;/b&gt;&lt;br&gt;Ausserhalb des eigenen Anwendungscodes,&lt;br&gt;aber im selben Backend-Prozess verwendet.&lt;br&gt;&lt;br&gt;Gestrichelter Pfeil: verwendet / Abhaengigkeit&lt;br&gt;Hohles Dreieck: Vererbung / Implementierung&lt;br&gt;Durchgezogener Pfeil: Geraetekommunikation" vertex="1">
+                    <mxGeometry height="155" width="310" x="250" y="2030" as="geometry"/>
+                </mxCell>
+                <mxCell id="external-dep-leica-sdk" edge="1" parent="1" source="JJKGk28lVjGAUk6_W8rv-164" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;exitX=0.5;exitY=1;fontSize=11;labelBackgroundColor=#ffffff;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="JJKGk28lVjGAUk6_W8rv-145" value="verwendet via pythonnet / CoreCLR">
+                    <mxGeometry relative="1" x="0.5556" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points"/>
+                        <mxPoint x="910" y="2250" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-37" edge="1" parent="1" source="JJKGk28lVjGAUk6_W8rv-145" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.478;exitY=0.993;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitPerimeter=0;" target="JJKGk28lVjGAUk6_W8rv-7" value="Geraetekommunikation via Leica LMF SDK">
+                    <mxGeometry relative="1" x="0.1024" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="889.5" y="2591.54"/>
+                        </Array>
+                        <mxPoint x="889.52" y="2590" as="sourcePoint"/>
+                        <mxPoint x="889.8" y="2791.5399999999995" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="JJKGk28lVjGAUk6_W8rv-46" edge="1" parent="1" source="JJKGk28lVjGAUk6_W8rv-146" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=11;labelBackgroundColor=#ffffff;" target="JJKGk28lVjGAUk6_W8rv-8" value="OPC UA (NC / OPC-UA-Server)">
+                    <mxGeometry relative="1" x="0.0243" as="geometry"/>
+                </mxCell>
+                <mxCell id="external-dep-opcua-manager" edge="1" parent="1" source="JJKGk28lVjGAUk6_W8rv-167" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endSize=12;dashed=1;entryX=0.5;entryY=0;fontSize=11;labelBackgroundColor=#ffffff;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="JJKGk28lVjGAUk6_W8rv-146" value="verwendet OpcUaClient">
+                    <mxGeometry relative="1" x="0.6129" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points"/>
+                        <mxPoint x="1369.5" y="2100" as="sourcePoint"/>
+                        <mxPoint x="1369.5" y="2320" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="y7DucLWRiKvCl3K2QDzv-2" edge="1" parent="1" style="shape=link;html=1;" value="">
+                    <mxGeometry relative="1" width="100" as="geometry">
+                        <mxPoint x="425" y="2240" as="sourcePoint"/>
+                        <mxPoint x="2505" y="2240" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="y7DucLWRiKvCl3K2QDzv-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;Python Application&lt;/font&gt;&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="30" width="190" x="430" y="2200" as="geometry"/>
+                </mxCell>
+                <mxCell id="y7DucLWRiKvCl3K2QDzv-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;External libraries/packages&lt;/font&gt;&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="30" width="300" x="410" y="2250" as="geometry"/>
+                </mxCell>
+                <mxCell id="y7DucLWRiKvCl3K2QDzv-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b style=&quot;color: rgb(63, 63, 63); scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20);&quot;&gt;&lt;font style=&quot;color: rgb(63, 63, 63); scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20); font-size: 20px;&quot;&gt;External libraries/packages&lt;/font&gt;&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="30" width="300" x="420" y="2610" as="geometry"/>
+                </mxCell>
+                <mxCell id="status-job-inactive" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontSize=10;" value="Vorhanden, im API-Ablauf&lt;br&gt;nicht instanziiert." vertex="1">
+                    <mxGeometry height="45" width="160" x="1530" y="1301" as="geometry"/>
+                </mxCell>
+                <mxCell id="status-logger-inactive" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontSize=10;" value="Vorhanden, im API-Ablauf&lt;br&gt;nicht instanziiert.&lt;br&gt;API-Logs: OverviewLogHandler." vertex="1">
+                    <mxGeometry height="55" width="160" x="1700" y="1342" as="geometry"/>
+                </mxCell>
+                <mxCell id="status-persistence-inactive" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontSize=10;" value="Im API-Ablauf nicht instanziiert.&lt;br&gt;Nur RAM-Listen fuer Jobs/Events;&lt;br&gt;Settings sind Platzhalter." vertex="1">
+                    <mxGeometry height="60" width="190" x="1880" y="1300" as="geometry"/>
+                </mxCell>
+                <mxCell id="workflow-export-note" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontSize=10;" value="Aktiver Export: CSV / Excel / Parquet / JSON.&lt;br&gt;Messanforderung: NCHandshakeController -&gt; EventBus -&gt;&lt;br&gt;TrackerSession._measure_nc() -&gt; MeasurementManager.&lt;br&gt;Keine direkte Request-Subscription des Messmanagers." vertex="1">
+                    <mxGeometry height="75" width="340" x="760" y="1342" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-device-dependency-note" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontSize=11;" value="Ist-Zustand: API greift auch direkt auf den Device Layer zu.&lt;br&gt;Keine strikt lineare Schichtenkette. Gestrichelte Pfeile: Abhaengigkeiten." vertex="1">
+                    <mxGeometry height="55" width="380" x="2380" y="1319" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="custom-opc-nodes-detail" name="Custom Nodes + OPC UA Browser">
+        <mxGraphModel dx="2200" dy="2700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="2700" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="custom-title" parent="1" vertex="1" value="Custom Nodes + OPC UA Browser | Implementierte Erweiterungen" style="text;html=1;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;whiteSpace=wrap;">
+                    <mxGeometry x="40" y="20" width="2080" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-gui-layer" parent="1" vertex="1" value="GUI Layer | Konfigurationsentwurf und read-only Adressraumbrowser" style="swimlane;html=1;whiteSpace=wrap;startSize=36;fontSize=16;">
+                    <mxGeometry x="40" y="90" width="2080" height="570" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-config-ui" parent="custom-gui-layer" vertex="1" value="&lt;b&gt;pages/configurations/configurations.component.ts&lt;/b&gt;&lt;br&gt;&lt;b&gt;ConfigurationsComponent&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Node-Entwurf&lt;/b&gt;&lt;br&gt;customNodeGroups, customNodeNamesUnique (get)&lt;br&gt;customNodeName(group), customNodeDraft()&lt;br&gt;rebuildCustomNodes(section, nodes)&lt;br&gt;addCustomNode(), removeCustomNode(index)&lt;br&gt;canBrowseNodes (get), browseNodes()&lt;br&gt;&lt;br&gt;&lt;b&gt;Bestehende Formulare erweitert&lt;/b&gt;&lt;br&gt;applyDocument, dirty, canSave, save, revert, reloadSection&lt;br&gt;canLeave / beforeUnload schuetzen ungespeicherte Eintraege.&lt;br&gt;ConfigurationField: identifier, capturePath, readonly.&lt;br&gt;FieldGroup: customIndex; nodesSection / measurementSection.&lt;br&gt;&lt;br&gt;&lt;b&gt;HTML + SCSS&lt;/b&gt;&lt;br&gt;Export -&gt; OPC UA nodes -&gt; Measurement data capture.&lt;br&gt;Add/Remove/Browse, gemeinsame Read-/Export-Checkboxen.&lt;br&gt;Save additional nodes / Save capture selection / Revert.&lt;br&gt;Disconnect NC / Disconnect tracker ohne Entwurfsverlust.&lt;br&gt;Display name und Data type aus dem Browser sind readonly." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="20" y="55" width="620" height="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-browser-ui" parent="custom-gui-layer" vertex="1" value="&lt;b&gt;pages/configurations/opc-node-browser.component.ts&lt;/b&gt;&lt;br&gt;&lt;b&gt;OpcNodeBrowserComponent&lt;/b&gt;&lt;br&gt;&lt;br&gt;constructor, refresh, toggle, loadChildren, inspect&lt;br&gt;duplicateNode, duplicateName, canAdd (get)&lt;br&gt;add, suggestName, configuredNodeId, touch, errorText&lt;br&gt;&lt;br&gt;&lt;b&gt;Interfaces / Zustand&lt;/b&gt;&lt;br&gt;BrowserNode extends OpcBrowseNode: children, expanded,&lt;br&gt;loaded, loading, error, continuation, depth.&lt;br&gt;OpcBrowserInput: existingNodeIds, existingNames.&lt;br&gt;roots, selected, metadata, pending, error, name, canBrowse.&lt;br&gt;&lt;br&gt;&lt;b&gt;HTML + SCSS&lt;/b&gt;&lt;br&gt;Lazy Baum Root / Objects / Types / Views, Load more.&lt;br&gt;Details: Name, NodeId, Node class, Data type / Data type ID,&lt;br&gt;User read access und ValueRank (Scalar/Array).&lt;br&gt;Add to draft schliesst mit JsonObject; keine Speicherung.&lt;br&gt;Exportname wird bereinigt, gekuerzt und eindeutig ergaenzt.&lt;br&gt;configuredNodeId escaped literale Klammern fuer Templates.&lt;br&gt;Duplikate, Arrays, unlesbare/ungeeignete Typen gesperrt.&lt;br&gt;UI-Grenze: Tiefe 24, ca. 2000 geladene Nodes.&lt;br&gt;Desktop: Baum + Details; mobil untereinander." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="730" y="55" width="640" height="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-api-client" parent="custom-gui-layer" vertex="1" value="&lt;b&gt;app/configuration-api.service.ts&lt;/b&gt;&lt;br&gt;&lt;b&gt;ConfigurationApiService&lt;/b&gt;&lt;br&gt;&lt;br&gt;load() -&gt; GET /api/configurations&lt;br&gt;save(name, document) -&gt; PUT /api/configurations/{name}&lt;br&gt;browseNodes(nodeId, continuation) -&gt; POST /api/nc/browse&lt;br&gt;nodeMetadata(nodeId) -&gt; POST /api/nc/node&lt;br&gt;Browser-Requests: Timeout 10 Sekunden.&lt;br&gt;&lt;br&gt;&lt;b&gt;Neue Interfaces&lt;/b&gt;&lt;br&gt;OpcBrowseNode: node_id, display_name, browse_name,&lt;br&gt;node_class.&lt;br&gt;OpcBrowsePage: nodes[], continuation.&lt;br&gt;OpcNodeMetadata extends OpcBrowseNode:&lt;br&gt;data_type, data_type_id, value_rank, readable,&lt;br&gt;selectable, reason.&lt;br&gt;&lt;br&gt;&lt;b&gt;TrackerSessionService (bestehend)&lt;/b&gt;&lt;br&gt;online, status, busy, pending: Verbindung / Programm pruefen.&lt;br&gt;toggleNc / toggleTracker: explizite Trennen-Aktionen.&lt;br&gt;Kein neuer Pollingdienst und keine zweite NC-Verbindung.&lt;br&gt;Browse nur verbunden + manual + idle.&lt;br&gt;Save nur bei vollstaendig getrennten Geraeten." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="1460" y="55" width="600" height="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-ui-browser" parent="custom-gui-layer" edge="1" source="custom-config-ui" target="custom-browser-ui" value="open / draft" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;startArrow=open;fontSize=11;labelBackgroundColor=#ffffff;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-ui-service" parent="custom-gui-layer" edge="1" source="custom-browser-ui" target="custom-api-client" value="browse / inspect" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;fontSize=11;labelBackgroundColor=#ffffff;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-backend-layer" parent="1" vertex="1" value="Web API Layer | HTTP-Vertraege und gemeinsame Geraetesession" style="swimlane;html=1;whiteSpace=wrap;startSize=36;fontSize=16;">
+                    <mxGeometry x="40" y="780" width="2080" height="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-http" parent="custom-backend-layer" vertex="1" value="&lt;b&gt;web_api_layer/app_factory.py&lt;/b&gt;&lt;br&gt;&lt;br&gt;browse_nc_nodes(body: OpcBrowseRequest)&lt;br&gt;POST /api/nc/browse&lt;br&gt;inspect_nc_node(body: OpcNodeRequest)&lt;br&gt;POST /api/nc/node&lt;br&gt;&lt;br&gt;command(lambda: session...): Aufruf ueber session.run().&lt;br&gt;Read-only OPC-UA-Operationen verwenden POST fuer die&lt;br&gt;bestehende lokale Origin-/Fetch-Site-Pruefung.&lt;br&gt;Kein Schreiben von Node-Werten / keine Servermethoden.&lt;br&gt;&lt;br&gt;PUT /api/configurations/opc_nodes bleibt explizites Save.&lt;br&gt;GET /api/configurations liefert die Zusatzliste/Metadaten.&lt;br&gt;422: ungueltige NodeId / Continuation / Konfiguration.&lt;br&gt;409: nicht verbunden, Programm aktiv oder Befehl laeuft.&lt;br&gt;502: Browse-/Metadatenfehler, Details nur im Backendlog.&lt;br&gt;403: fremder Browser-Origin bei POST/PUT." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="20" y="55" width="620" height="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-session" parent="custom-backend-layer" vertex="1" value="&lt;b&gt;web_api_layer/tracker_session.py | TrackerSession&lt;/b&gt;&lt;br&gt;&lt;br&gt;browse_nc_nodes(node_id, continuation=None)&lt;br&gt;inspect_nc_node(node_id)&lt;br&gt;_require_nc_browser()&lt;br&gt;&lt;br&gt;Erfordert bestehende, verbundene NC + _nc_ready.&lt;br&gt;_program == manual, keine NC-Verarbeitung.&lt;br&gt;run(): bestehender einzelner Worker + Command-Lock.&lt;br&gt;Kein neuer Client, keine automatische Verbindung.&lt;br&gt;Gleichzeitige Geraetebefehle werden zurueckgewiesen.&lt;br&gt;&lt;br&gt;save_configuration(): Tracker und NC getrennt.&lt;br&gt;_record_measurement(): ergaenzt custom_values in details;&lt;br&gt;nicht exportierte Zusatzwerte bleiben dort sichtbar.&lt;br&gt;start_program(): erzeugt den Handshake mit neuem Config-Stand.&lt;br&gt;Browser veraendert weder Handshake noch Messprogramm." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="730" y="55" width="640" height="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-requests" parent="custom-backend-layer" vertex="1" value="&lt;b&gt;web_api_layer/models.py&lt;/b&gt;&lt;br&gt;&lt;br&gt;OpcNodeRequest&lt;br&gt;node_id: Default i=84 (Root), maximal 2048 Zeichen.&lt;br&gt;valid_node_id(): asyncua ua.NodeId.from_string().&lt;br&gt;&lt;br&gt;OpcBrowseRequest extends OpcNodeRequest&lt;br&gt;continuation: optional, maximal 4096 Zeichen.&lt;br&gt;valid_continuation(): gueltiges Base64.&lt;br&gt;&lt;br&gt;MeasurementResult.details bleibt ein flexibles Dictionary.&lt;br&gt;Keine Aktivitaets-/Blink-Statusfelder eingefuehrt.&lt;br&gt;&lt;br&gt;&lt;b&gt;Verbindungs- und Save-Ablauf&lt;/b&gt;&lt;br&gt;NC verbinden -&gt; Browsen -&gt; Auswahl nur im Entwurf -&gt;&lt;br&gt;Browser schliessen -&gt; Geraete trennen -&gt; Save -&gt;&lt;br&gt;fuer naechsten Messlauf neu verbinden." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="1460" y="55" width="600" height="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-http-session" parent="custom-backend-layer" edge="1" source="custom-http" target="custom-session" value="command / run" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;fontSize=11;labelBackgroundColor=#ffffff;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-http-contract" parent="custom-backend-layer" edge="1" source="custom-http" target="custom-requests" value="Request-Validierung" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;fontSize=11;labelBackgroundColor=#ffffff;">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="330" y="42"/>
+                            <mxPoint x="1760" y="42"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="custom-http-flow" parent="1" edge="1" source="custom-api-client" target="custom-http" value="HTTP / JSON | Browse + Metadaten + Save" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1800" y="720"/>
+                            <mxPoint x="370" y="720"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="custom-device-layer" parent="1" vertex="1" value="Device Layer | OPC-UA-Zugriff und gemeinsame Konfigurationsvalidierung" style="swimlane;html=1;whiteSpace=wrap;startSize=36;fontSize=16;">
+                    <mxGeometry x="40" y="1350" width="2080" height="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-adapter" parent="custom-device-layer" vertex="1" value="&lt;b&gt;nc_communications_adapter.py&lt;/b&gt;&lt;br&gt;NCCommunicationsAdapter: read_node, browse_nodes,&lt;br&gt;node_metadata (optionale erweiterte Schnittstelle).&lt;br&gt;&lt;br&gt;&lt;b&gt;opcua_manager_adapter.py | OpcUaManagerAdapter&lt;/b&gt;&lt;br&gt;read_node(node_id): {channel} ersetzen, _read_raw_node().&lt;br&gt;browse_nodes / async _browse_nodes&lt;br&gt;node_metadata / async _node_metadata&lt;br&gt;&lt;br&gt;Bestehender OpcUaClient._run() / asyncua-Client.&lt;br&gt;Browse: Forward + HierarchicalReferences + Subtypes.&lt;br&gt;RequestedMaxReferencesPerNode=100; BrowseNext.&lt;br&gt;ContinuationPoint als Base64; keine Remote-Server-Refs.&lt;br&gt;Referenzen: NodeId oder ExpandedNodeId unterstuetzt.&lt;br&gt;&lt;br&gt;Metadaten: DisplayName, BrowseName, NodeClass,&lt;br&gt;DataType, ValueRank und UserAccessLevel.&lt;br&gt;Nur Variable + CurrentRead + ValueRank=-1 +&lt;br&gt;skalare Boolean/String-/Zahl-VariantTypes uebernehmbar.&lt;br&gt;Kein Lesen des Value-Attributs im Browser.&lt;br&gt;Keine zusaetzlichen Writes oder Method-Aufrufe." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="20" y="55" width="620" height="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-validation" parent="custom-device-layer" vertex="1" value="&lt;b&gt;device_layer/models.py&lt;/b&gt;&lt;br&gt;CustomOpcNode: name, node_id, enabled, export;&lt;br&gt;optional display_name und data_type.&lt;br&gt;node_is_valid(): NodeId und nur {channel}-Platzhalter.&lt;br&gt;CustomOpcNodes: custom_nodes[], maximal 64.&lt;br&gt;names_are_unique(): Namen ohne Gross-/Kleinschreibung.&lt;br&gt;Name: Buchstabe zuerst, dann A-Z / a-z / 0-9 / _, max. 64.&lt;br&gt;&lt;br&gt;&lt;b&gt;configuration_editor.py&lt;/b&gt;&lt;br&gt;OpcNodes.custom_nodes + nodes_are_valid().&lt;br&gt;ConfigurationEditor._validated / read / all / save.&lt;br&gt;Pydantic strikt, unbekannte Felder verboten.&lt;br&gt;Optionale Metadaten ohne null-Felder serialisieren.&lt;br&gt;SHA-256-Version, atomarer Dateiersatz, Konflikt 409.&lt;br&gt;&lt;br&gt;&lt;b&gt;configuration_service.py&lt;/b&gt;&lt;br&gt;load_opc_nodes(): Zusatzliste mit CustomOpcNodes pruefen.&lt;br&gt;Kein custom_nodes-Feld in alten Dateien -&gt; leere Liste.&lt;br&gt;Neue Werte erst beim Verbindungs-/Programmaufbau laden.&lt;br&gt;Bestehende erforderliche Handshake-/TCP-Nodes bleiben." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="730" y="55" width="640" height="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-config-files" parent="custom-device-layer" vertex="1" value="&lt;b&gt;config/opc_nodes.json&lt;/b&gt;&lt;br&gt;Eine gemeinsame Quelle fuer Zusatz-Nodes:&lt;br&gt;custom_nodes: [{name, node_id, enabled, export,&lt;br&gt;display_name?, data_type?}].&lt;br&gt;Manuelle oder Browser-Auswahl in derselben Liste.&lt;br&gt;&lt;br&gt;&lt;b&gt;config/measurement.json&lt;/b&gt;&lt;br&gt;Bestehende Capture-Schalter fuer optionale Wertegruppen.&lt;br&gt;Dieselben Gruppen-Checkboxen neben den NodeIds.&lt;br&gt;Save capture selection speichert diesen Abschnitt.&lt;br&gt;Keine doppelte Zusatzliste in measurement.json.&lt;br&gt;&lt;br&gt;&lt;b&gt;Schalter / Pflichtdaten&lt;/b&gt;&lt;br&gt;enabled=false -&gt; kein Lesen und kein Export.&lt;br&gt;enabled=true, export=false -&gt; nur Messdetails.&lt;br&gt;enabled=true, export=true -&gt; Details + custom_-Spalte.&lt;br&gt;Handshake und erforderliches TCP nicht abwaehlbar.&lt;br&gt;TCP-Capture-Schalter entscheidet nur ueber Speicherung.&lt;br&gt;Metadaten sind beschreibend, kein erzwungener Wert-Cast.&lt;br&gt;Benutzer-Konfiguration wird nie beim Browsen geschrieben." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="1460" y="55" width="600" height="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-validation-files" parent="custom-device-layer" edge="1" source="custom-validation" target="custom-config-files" value="validate / load / save" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;startArrow=open;fontSize=11;labelBackgroundColor=#ffffff;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-session-adapter" parent="1" edge="1" source="custom-session" target="custom-adapter" value="bestehende NC-Verbindung | read-only" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1090" y="1290"/>
+                            <mxPoint x="370" y="1290"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="custom-save-validation" parent="1" edge="1" source="custom-session" target="custom-validation" value="Save nur getrennt | load beim Programmstart" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;exitX=0.85;exitY=1;entryX=0.85;entryY=0;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-workflow-layer" parent="1" vertex="1" value="Workflow Engine / Ausgabe | Zusatzwerte pro NC-Messanforderung, nicht kontinuierlich" style="swimlane;html=1;whiteSpace=wrap;startSize=36;fontSize=16;">
+                    <mxGeometry x="40" y="2010" width="2080" height="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-handshake" parent="custom-workflow-layer" vertex="1" value="&lt;b&gt;NCHandshakeController&lt;/b&gt;&lt;br&gt;__init__: custom_nodes aus load_opc_nodes().&lt;br&gt;_handle_request_changed(): vorhandene Pflichtwerte lesen,&lt;br&gt;dann _read_custom_nodes() vor MEASUREMENT_REQUESTED.&lt;br&gt;&lt;br&gt;_read_custom_nodes() -&gt; (values, exports)&lt;br&gt;Nur enabled-Eintraege: adapter.read_node(node_id).&lt;br&gt;Skalare str / bool / int / endliche float oder None.&lt;br&gt;Schluessel immer custom_ + name.&lt;br&gt;Optionaler Fehler / ungeeigneter Wert: Warnung + None;&lt;br&gt;Pflichtmessung und Handshake werden nicht abgebrochen.&lt;br&gt;&lt;br&gt;EventBus-Payload:&lt;br&gt;custom_values: alle gelesenen Zusatzwerte.&lt;br&gt;custom_exports: nur export=true unter den gelesenen.&lt;br&gt;Keine neuen EventBus-Events oder Blinkstatusfelder.&lt;br&gt;Die bestehende Handshake-Zustandsmaschine bleibt erhalten." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="20" y="55" width="620" height="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-measurement" parent="custom-workflow-layer" vertex="1" value="&lt;b&gt;MeasurementManager + TrackerSession&lt;/b&gt;&lt;br&gt;&lt;br&gt;MeasurementManager.process_measurement():&lt;br&gt;custom_exports in Messdatensatz uebernehmen;&lt;br&gt;gilt fuer point_nc und pose_nc.&lt;br&gt;measurement_buffer und _export_measurements()&lt;br&gt;enthalten nur freigegebene Zusatzspalten.&lt;br&gt;&lt;br&gt;TrackerSession._measure_nc(request): bestehender Ablauf.&lt;br&gt;_record_measurement(point, request):&lt;br&gt;request.custom_values in MeasurementResult.details einfuegen.&lt;br&gt;Dadurch bleiben gelesene, nicht exportierte Werte sichtbar.&lt;br&gt;&lt;br&gt;Abtastung vor der Trackermessung pro NC-Request.&lt;br&gt;Keine kontinuierliche Subscription fuer Zusatzwerte.&lt;br&gt;Manuelle Punktmessungen lesen keine zusaetzlichen NC-Werte.&lt;br&gt;Kein Umbau der Mess-/Positionierungslogik." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="730" y="55" width="640" height="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-output" parent="custom-workflow-layer" vertex="1" value="&lt;b&gt;Bestehende Ausgabewege&lt;/b&gt;&lt;br&gt;&lt;br&gt;ExportService: CSV / Excel / Parquet / JSON.&lt;br&gt;Neue Spalten: custom_&amp;lt;name&amp;gt;.&lt;br&gt;Node-Namen kollidieren nicht mit gemessenen X/Y/Z.&lt;br&gt;&lt;br&gt;GET /api/overview -&gt; Measurement.details -&gt;&lt;br&gt;Measurement overview: gruppierte Detailansicht.&lt;br&gt;Data: Dateiliste / Download / CSV-Live-Vorschau;&lt;br&gt;neue Spalten werden dynamisch dargestellt.&lt;br&gt;&lt;br&gt;Bestehende Datei- und Exportformate bleiben erhalten.&lt;br&gt;Optional fehlende Werte bleiben leer, Fehler werden geloggt.&lt;br&gt;Keine automatische Aenderung bestehender Messdateien.&lt;br&gt;Kein Schreiben von Server-Nodes durch den Browser.&lt;br&gt;Tests: Adapter, API-Sperren, Metadaten, Paging,&lt;br&gt;Config-Roundtrip, Auslese-/Exportauswahl, GUI-Entwurf." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontSize=13;">
+                    <mxGeometry x="1460" y="55" width="600" height="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-payload-flow" parent="custom-workflow-layer" edge="1" source="custom-handshake" target="custom-measurement" value="MEASUREMENT_REQUESTED&lt;br&gt;custom_values / custom_exports" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;fontSize=10;labelBackgroundColor=#ffffff;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-export-flow" parent="custom-workflow-layer" edge="1" source="custom-measurement" target="custom-output" value="Export + Details" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;fontSize=11;labelBackgroundColor=#ffffff;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-runtime-config-flow" parent="1" edge="1" source="custom-config-files" target="custom-handshake" value="custom_nodes beim Programmaufbau laden" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1800" y="1950"/>
+                            <mxPoint x="370" y="1950"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="custom-scope-note" parent="1" vertex="1" value="&lt;b&gt;Geltungsbereich / Sicherheit&lt;/b&gt;&lt;br&gt;Read-only Browser ueber bestehende NC; keine zweite Verbindung. Serverhierarchie und Attribute haengen von Zugriffsrechten ab.&lt;br&gt;Browse/Inspect nur verbunden und ohne Messprogramm; Konfiguration speichern nur nach vollstaendigem Trennen von Tracker und NC.&lt;br&gt;Die Original-Gesamtuebersicht bleibt auf Page-1; diese Seite beschreibt die neuen Funktionen und Datenfluesse im Detail." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fontSize=13;dashed=1;">
+                    <mxGeometry x="40" y="2520" width="2080" height="110" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
