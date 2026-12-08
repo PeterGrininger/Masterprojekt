@@ -36,159 +36,127 @@ Positionen und Abweichungen zu erfassen und eine automatische Ausrichtung des La
 \end{abstract}
 
 \begin{IEEEkeywords}
-Laser Tracker, NC-Steuerung, OPC UA, Automatisierung, Software-Schnittstelle, Python, Webanwendung
+Laser Tracker, NC-Steuerung, Roboter Kalibrierung, Software-Schnittstelle, OPC UA, Python, Webanwendung
 \end{IEEEkeywords}
 
+% 1. Einleitung:
 \section{Einleitung}
-[Motivation und Ausgangsproblem beschreiben: bisherige manuelle bzw. über Fillstudio Erfassung von NC- und Trackerdaten.]
-Eine genaue Erfassung geometrischer Positionen und Abweichungen ist eine zentrale Voraussetzung für die Kalibrierung von Industrierobotern und Roboteranlagen. In der Praxis weichen reale Roboterposen aufgrund mechanischer Toleranzen, elastischer Verformungen oder ungenauer kinematischer Parameter häufig von den berechneten Sollwerten ab. Um diese Abweichungen verlässlich bestimmen zu können, müssen Soll-Positionen aus der Steuerung mit Ist-Positionen eines externen Messsystems, wie etwa einem Lasertracker, abgeglichen werden.
-Hierfür werden am Tool des Roboters drei Reflektoren angebracht. Anschließend nimmt der Roboter eine bestimmte Pose in seinem Arbeitsraum ein und der Lasertracker richtet den Strahl auf die Reflektoren aus. Nach der Erfassung eines Reflektors kann der Tracker die exakten Ist-Koordinaten messen. Da für das Kalibrieren von Robotern eine Vielzahl an Posen erfasst werden müssen, ist eine manuelle Ausrichtung des Lasertrackers auf die Reflektoren zeitaufwendig, fehleranfällig und nicht skalierbar. Auch andere bereits bestehende Softwarelösungen sind entweder nicht auf spezifische NC-Steuerungen bestimmter Anlagen zugeschnitten oder fehleranfällig bei der Bedienung.
-Im Rahmen dieser Arbeit wird daher eine Python-basierte Software-Schnittstelle entwickelt, die einen Lasertracker mit einer Siemens-NC-Steuerung über OPC-UA verbindet. Dadurch soll sowohl die Einmessung und Transformation des Koordinatensystems auf die Roboterbasis, als auch NC-gesteuerte automatisierte Messungen bestimmter Roboterposen ermöglicht werden. Die Lösung soll die relevanten NC-Werte erfassen, den Tracker steuern, die Messdaten gemeinsam speichern und den Ablauf über eine Benutzeroberfläche bereitstellen.
 
-\subsection{Zielsetzung}
-Übergeordnetes Ziel dieser Arbeit ist die Konzeption, Implementierung und Bewertung einer Python-basierten Schnittstelle zur automatisierten Datenerfassung für die Roboterkalibrierung mittels eines Leica-Lasertrackers und einer \emph{Sinumerik One}-NC-Steuerung. Daraus lassen sich folgende Teilziele ableiten:
+  % A: Motivation und Ausgangslage
+  % Kurze Erklärung des Kalibrierprozesses, Übersicht der Problemstellung, Grobe Beschreibung von: Python-Schnittstelle, 3-Schichten-Architektur, Transformationsberechnung und Messabläufe
+  \subsection{Motivation und Ausgangslage}
+  [Motivation und Ausgangsproblem beschreiben: bisherige manuelle bzw. über Fillstudio Erfassung von NC- und Trackerdaten.]
+  Eine genaue Erfassung geometrischer Positionen und Abweichungen ist eine zentrale Voraussetzung für die Absolutkalibrierung von Industrierobotern und Roboteranlagen. In der Praxis weichen reale Roboterposen aufgrund mechanischer Toleranzen, elastischer Verformungen oder ungenauer kinematischer Parameter häufig von den berechneten Sollwerten ab. Um diese Abweichungen verlässlich bestimmen zu können, müssen Soll-Positionen aus der Steuerung mit Ist-Positionen eines externen Messsystems, wie etwa einem Lasertracker, abgeglichen werden.
+  Hierfür werden am Tool des Roboters drei Reflektoren angebracht. Anschließend nimmt der Roboter eine bestimmte Pose in seinem Arbeitsraum ein und der Lasertracker richtet den Strahl auf die Reflektoren aus. Nach der Erfassung eines Reflektors kann der Tracker die exakten Ist-Koordinaten messen. Da für das Kalibrieren von Robotern eine Vielzahl an Posen erfasst werden müssen, ist eine manuelle Ausrichtung des Lasertrackers auf die Reflektoren zeitaufwendig, fehleranfällig und nicht skalierbar. Auch andere bereits bestehende Softwarelösungen sind entweder nicht auf spezifische NC-Steuerungen bestimmter Anlagen zugeschnitten oder fehleranfällig bei der Bedienung.
+  Im Rahmen dieser Arbeit wird daher eine Python-basierte Software-Schnittstelle entwickelt, die einen Lasertracker mit einer Siemens-NC-Steuerung über OPC-UA verbindet. Dadurch soll sowohl die Einmessung und Transformation des Koordinatensystems auf die Roboterbasis, als auch NC-gesteuerte automatisierte Messungen bestimmter Roboterposen ermöglicht werden. Die Lösung soll die relevanten NC-Werte erfassen, den Tracker steuern, die Messdaten gemeinsam speichern und den Ablauf über eine Benutzeroberfläche bereitstellen.
 
-\begin{itemize}
-  \item \textbf{Kommunikation und Datenaustausch:} Aufbau einer zuverlässigen bidirektionalen Verbindung zwischen der Python-Schnittstelle, den OPC-UA-Nodes der \emph{Sinumerik One}-Steuerung und dem Leica-Lasertracker zur Abfrage von Soll-Positionen, insbesondere TCP-Werten, sowie zum Auslesen gemessener Ist-Koordinaten.
-  \item \textbf{Koordinatensystem-Einmessung:} Umsetzung eines Betriebsmodus zur manuellen Erfassung von Referenzpunkten im nativen Lasertracker-Koordinatensystem, zur Aufspannung eines Koordinatensystems, beispielsweise mittels SVD oder Gram-Schmidt, und zur Transformation auf die Roboterbasis, sodass TCP-Positionen direkt genutzt werden können.
-  \item \textbf{Automatisierte Posenmessung:} Realisierung eines NC-gesteuerten Messablaufs über einen Signal-Handshakes, bei dem die Python-Anwendung auf eine Sollposition ausgerichtet wird, eine stationäre Messung auslöst und die Messwerte gemeinsam mit relevanten Maschinendaten, wie TCP- und Achspositionen, protokolliert.
-  \item \textbf{Speicherung und Auswertung:} Bereitstellung einer strukturierten Ablage der erfassten Mess- und Maschinendaten sowie deren Einbindung in eine lokale Webanwendung zur Verwaltung und Auswertung.
-  \item \textbf{Evaluierung:} Überprüfung des entwickelten Systems hinsichtlich Funktionsweise, Ablaufstabilität und Praxistauglichkeit im Zusammenspiel von NC-Steuerung, Lasertracker und Software-Schnittstelle.
-\end{itemize}
+  % B: Zielsetzung
+  % Beschreibung der Entwicklung einer eigenständigen, anlagenunabhängigen Python-Schnittstelle zwischen Siemens Sinumerik One und Lasertracker (Leica AT960/AT930, offen für z.B. Faro Lasertracker) inklusive Aufbau der Arbeit.
+  \subsection{Zielsetzung}
+  Übergeordnetes Ziel dieser Arbeit ist die Konzeption, Implementierung und Bewertung einer Python-basierten Schnittstelle zur automatisierten Datenerfassung für die Roboterkalibrierung mittels eines Leica-Lasertrackers und einer Sinumerik One-NC-Steuerung. Daraus lassen sich folgende Teilziele ableiten:
 
-\subsection{Abgrenzung}
-[Abgrenzen: Auswertung bzw. Kompensation der Messdaten, Entwicklung des NC-Programms, Berechnung der Koordinatentransformation und Mehrbenutzerbetrieb.] 
+  \begin{itemize}
+    \item \textbf{Kommunikation und Datenaustausch:} Aufbau einer zuverlässigen bidirektionalen Verbindung zwischen der Python-Schnittstelle, den OPC-UA-Nodes der \emph{Sinumerik One}-Steuerung und dem Leica-Lasertracker zur Abfrage von Soll-Positionen, insbesondere TCP-Werten, sowie zum Auslesen gemessener Ist-Koordinaten.
+    \item \textbf{Koordinatensystem-Einmessung:} Umsetzung eines Betriebsmodus zur manuellen Erfassung von Referenzpunkten im nativen Lasertracker-Koordinatensystem, zur Aufspannung eines Koordinatensystems, beispielsweise mittels SVD oder Gram-Schmidt, und zur Transformation auf die Roboterbasis, sodass TCP-Positionen direkt genutzt werden können.
+    \item \textbf{Automatisierte Posenmessung:} Realisierung eines NC-gesteuerten Messablaufs über einen Signal-Handshakes, bei dem die Python-Anwendung auf eine Sollposition ausgerichtet wird, eine stationäre Messung auslöst und die Messwerte gemeinsam mit relevanten Maschinendaten, wie TCP- und Achspositionen, protokolliert.
+    \item \textbf{Speicherung und Auswertung:} Bereitstellung einer strukturierten Ablage der erfassten Mess- und Maschinendaten sowie deren Einbindung in eine lokale Webanwendung zur Verwaltung und Auswertung.
+    \item \textbf{Evaluierung:} Überprüfung des entwickelten Systems hinsichtlich Funktionsweise, Ablaufstabilität und Praxistauglichkeit im Zusammenspiel von NC-Steuerung, Lasertracker und Software-Schnittstelle.
+  \end{itemize}
 
-\subsection{Aufbau der Arbeit}
-Die Arbeit gliedert sich wie folgt: Kapitel~II behandelt den Stand der Technik und verwandte Systeme. Kapitel~III beschreibt die Ausgangslage, Annahmen und Anforderungen. Kapitel~IV stellt das Konzept und die Systemarchitektur vor. Kapitel~V behandelt ausgewählte Aspekte der Implementierung. Kapitel~VI beschreibt die Validierung und Evaluation. Kapitel~VII fasst die Ergebnisse zusammen und gibt einen Ausblick.
+% 2. Grundlagen und Stand der Technik
+% Beschreiben der Theoretischen Grundlagen 
+\section{Grundlagen und Stand der Technik}
+[Relevante verwandte Systeme, Technologien und Ansätze (Lasertracker).] 
 
-\section{Stand der Technik und Systemumfeld}
-[Relevante verwandte Systeme, Technologien und Ansätze aus den beiden Beispiel-Papers übernehmen.] 
+  % A: Roboterkalibrierung und Messmittel
+  \subsection{Roboterkalibrierung und Messmittel}
+  [Prinzip der kinematischen Kalibrierung über externe TCP-Messung mit 3 Reflektoren, Funktionsweise von Lasertrackern (Leica AT960/AT930).]
 
-\subsection{Lasertracker}
-[Messprinzip, erreichbare Genauigkeit, stationäre Messung und Einordnung eines Lasertrackers in die Messtechnik beschreiben.]
+  % B: Insdustrielle Kommunikationsarten und OPC UA
+  \subsection{Insdustrielle Kommunikationsarten und OPC UA}
+  [Client-Server-Konzept, Sicherheits- und Zertifikatsmodell sowie Variablen-Handshakes an einer Sinumerik One (inkl. Mehrkanalbetrieb U1/U2). Beschreibung FFI und pythonnet (den direkten Funktionsaufruf aus Python, REST-API für angular Webanwendung).]
 
-\subsection{OPC UA und Siemens-NC}
-[Client-Server-Modell, NodeId, Read- und Subscription-Verfahren, OPC-UA-Sicherheit sowie die relevanten NC-Datenpunkte beschreiben.]
+  % C: Mathematische Grundlagen der Koordinatentransformation
+  \subsection{Mathematische Grundlagen der Koordinatentransformation}
+  [Gram-Schmidt-Orthogonalisierung, Kreuzprodukt sowie Geradenfitting über Singulärwertzerlegung (SVD) und lineare Regression.] 
 
-\subsection{Koordinatentransformation}
-[Unterschiedliche Koordinatensysteme von NC und Lasertracker sowie die verwendete Starrkörpertransformation beschreiben.] 
+  % D: Verwandte Systeme und Ansätze
+  \subsection{Verwandte Systeme und Ansätze}
+  [Eventuell bestehende kommerzielle oder wissenschaftliche Systeme vorstellen und mit der eigenen Lösung vergleichen.
+  Noch nicht sicher (nur wenn ich eine gute Arbeit dazu finde)] 
 
-\subsection{Verwandte Systeme und Ansätze}
-[Bestehende kommerzielle oder wissenschaftliche Systeme vorstellen und mit der eigenen Lösung vergleichen.] 
+% 3. Systemarchitektur und Implementierung
+\section{Systemarchitektur und Implementierung}
 
-\section{Ausgangslage, Voraussetzungen und Anforderungen}
+  % A: Gesamtsystem und Kommunikationsschnittstellen
+  \subsection{Gesamtsystem und Kommunikationsschnittstellen}
+  [Zusammenspiel von Angular-Frontend, Python-Backend (Fast API/REST), Lasertracker-Anbindung (Python-Wrapper auf SDK/DLL) und NC-Anbindung (OPC UA Manager). Inklusive Abbildung des Gesamtsystems und der Kommunikationsschnittstellen (aus draw.io).] 
 
-\subsection{Ausgangslage}
-[Bestehende Werkzeuge, der Prototyp und die zuvor manuelle Vorgehensweise beschreiben.] 
+  % B: Interne Architektur und Layer-Modell
+  \subsection{Interne Architektur und Layer-Modell}
+  [Aufgabenverteilung zwischen Device Layer (Hardware-/NC-Klassen und Modelle), Workflow Engine Layer (Messabläufe, zentraler Eventbus, Koordinatentransformation, Export Service) und API Layer (REST-Endpunkte für die GUI). Die Anwendung ist in GUI, Web-/API-Schicht, Workflow- und Geräteschicht gegliedert. Die GUI übernimmt die Bedienung. Die API verwaltet Sitzungszustände und Gerätebefehle. Die Workflow-Schicht koordiniert Messabläufe und Datenverarbeitung. Die Geräteschicht kapselt den Zugriff auf Lasertracker und OPC-UA-Server.]
 
-\subsection{Randbedingungen und Annahmen}
-[Technische Voraussetzungen: reale bzw. simulierte Hardware, Netzwerkzugriff, lokale Ausführung, vorhandene SDK- und OPC-UA-Komponenten.] 
+  % C: Ablaufsteuerung und NC-Handshake
+  \subsection{Ablaufsteuerung und NC-Handshake}
+  [Beschreibung des Handshake-Mechanismus zwischen NC und Softwareanwendung, inklusive der verwendeten OPC-UA-Nodes, der Ablaufsteuerung und der Fehlerbehandlung. Sowie Abbildungen dazu aus draw.io.]
 
-\subsection{Funktionale Anforderungen}
-\begin{table}[htbp]
-\caption{Funktionale Anforderungen}
-\begin{center}
-\begin{tabular}{|c|p{6.2cm}|}
-\hline
-\textbf{ID} & \textbf{Anforderung}\\
-\hline
-FA-01 & Die NC löst eine Messung über einen OPC-UA-Handshake aus.\\
-\hline
-FA-02 & NC-Messdaten und Trackerdaten werden einem gemeinsamen Messdatensatz zugeordnet.\\
-\hline
-FA-03 & Punktmessungen, Posenmessungen und ein Accuracy Check werden unterstützt.\\
-\hline
-FA-04 & Messdaten können in konfigurierbaren Formaten exportiert werden.\\
-\hline
-FA-05 & Bedienung und Konfiguration erfolgen über eine Weboberfläche.\\
-\hline
-\end{tabular}
-\label{tab:functional_requirements}
-\end{center}
-\end{table}
+  \begin{figure}[htbp]
+  \centering
+  [Sequenzdiagramm des NC-Handshakes einfügen]
+  \caption{Ablauf einer NC-gesteuerten Messung}
+  \label{fig:measurement_sequence}
+  \end{figure}
 
-\subsection{Nichtfunktionale Anforderungen}
-[Robustheit, Konfigurierbarkeit, Wartbarkeit, Testbarkeit, Sicherheit und Bedienbarkeit konkret formulieren.] 
+  % D: Testaufbau 
+  \subsection{Testaufbau}
+  [Hardware-, Simulator- und Software-Testumgebung beschreiben.]
+  
+  % E: Allgemmeiner Softwareaufabu (Optional)
+  \subsection{Allgemeiner Softwareaufbau}
+  [Optionales Kapitel zum Beschreiben von: Dependency-Management mit Poetry, Versionierung, automatisierte GitLab CI/CD-Pipeline, Tagging und Changelog.]
 
-\section{Konzept und Systemarchitektur}
 
-\subsection{Systemkontext}
-Das Gesamtsystem besteht aus einer NC-Steuerung mit OPC-UA-Server, einem Lasertracker, der lokalen Softwareanwendung und einem Bediener, der die Anwendung über einen Browser verwendet.
+% 4. Mess-/Kalibrierabläufe und Praktische Inbetriebnahme
+\section{Mess-/Kalibrierabläufe und Praktische Inbetriebnahme}
 
-\begin{figure}[htbp]
-\centering
-[Systemkontextdiagramm einfügen]
-\caption{Systemkontext der Anwendung}
-\label{fig:systemcontext}
-\end{figure}
+  % A: Mess- und Kalibrierabläufe
+  \subsection{Mess- und Kalibrierabläufe}
+  [1. Koordinatensystem einmessen und Transformation
+  2. Posenmessung (NC-gesteuert)
+  3. Accuracy Check (optional)]
 
-\subsection{Gesamtarchitektur}
-Die Anwendung ist in GUI, Web-/API-Schicht, Workflow- und Geräteschicht gegliedert. Die GUI übernimmt die Bedienung. Die API verwaltet Sitzungszustände und Gerätebefehle. Die Workflow-Schicht koordiniert Messabläufe und Datenverarbeitung. Die Geräteschicht kapselt den Zugriff auf Lasertracker und OPC-UA-Server.
 
-\subsection{NC-Handshake und Messablauf}
-Die NC sendet eine Messanforderung über einen OPC-UA-Knoten. Die Software verarbeitet die Anforderung, liest die konfigurierten NC-Werte, führt die Trackermessung aus und antwortet über den Handshake-Rückgabewert.
+  \begin{figure}[htbp]
+  \centering
+  [Systemkontextdiagramm einfügen]
+  \caption{Systemkontext der Anwendung}
+  \label{fig:systemcontext}
+  \end{figure}
 
-\begin{figure}[htbp]
-\centering
-[Sequenzdiagramm des NC-Handshakes einfügen]
-\caption{Ablauf einer NC-gesteuerten Messung}
-\label{fig:measurement_sequence}
-\end{figure}
+  % B: Praktische Inbetriebnahme
+  \subsection{Praktische Inbetriebnahme}
+  [1. Netzwerkanbindung (IP/Port), automatische OPC-UA-Zertifikatserstellung im UI sowie Kanal- und Handshake-Konfiguration (Main/Secondary). 
+  2. Tracker- und NC-Geräteinitialisierung (inkl. Test der Verbindung).
+  3. Einmessen des Koordinatensystems (inkl. Anzeige der Referenzpunkte und Transformation).
+  4. Durchführung von Messprogrammen (inkl. Anzeige der Messwerte und Export).
+  Sowie bei allen Schritten in der GUI die Bedienung und Statusanzeige beschreiben.]
 
-\subsection{Zentrale Entwurfsentscheidungen}
-\begin{itemize}
-\item Subscription statt zyklischem Polling für die Erkennung von NC-Messanforderungen.
-\item Lose Kopplung zwischen Handshake und Messlogik durch Ereignisse.
-\item Austauschbare Geräteadapter für reale Hardware und Testsysteme.
-\item Serielle Ausführung aller Gerätebefehle je Sitzung zur Vermeidung paralleler Zugriffe.
-\item Lokale Webanwendung mit Angular und FastAPI.
-\item Validierte JSON-Konfiguration statt fest codierter Verbindungs- und Messwerte.
-\end{itemize}
-
-[Je zentrale Entscheidung Problem, Alternativen, Entscheidung und Begründung ergänzen.] 
-
-\section{Implementierung}
-
-\subsection{Anbindung des Lasertrackers}
-[Verwendung des Leica-SDKs über pythonnet, Geräteinitialisierung, Positions- und Messbefehle sowie Fehlerbehandlung beschreiben.] 
-
-\subsection{OPC-UA-Kommunikation}
-[Verbindungsaufbau, Subscription, Lesezugriffe, Reconnect und Verarbeitung von NC-Zusatzwerten beschreiben.] 
-
-\subsection{Koordination und Ablaufsteuerung}
-[Zustandsautomat, Worker-Thread, Ereignisverarbeitung, Wiederholungslogik und Quittierung der NC beschreiben.] 
-
-\subsection{Messprogramme und Datenexport}
-[Punktmessung, Posenmessung, Accuracy Check, erzeugte Messdaten sowie Exportformate beschreiben.] 
-
-\subsection{Benutzeroberfläche und Konfiguration}
-[Aufbau der Angular-Oberfläche, Statusanzeige, Bedienablauf und validierte Konfiguration beschreiben.] 
-
-\section{Validierung und Evaluation}
-
-\subsection{Testaufbau}
-[Hardware-, Simulator- und Software-Testumgebung beschreiben.] 
-
-\subsection{Automatische Tests}
-[Arten und Umfang der automatisierten Tests sowie die kontinuierliche Integration beschreiben.] 
-
-\subsection{Hardwareerprobung}
-[Durchgeführte reale Messungen, Messszenarien, Konfiguration und Beobachtungen beschreiben.] 
-
-\subsection{Ergebnisse}
-[Mess- und Testergebnisse in Tabellen und Abbildungen darstellen und bewerten.] 
-
-\subsection{Schwierigkeiten und Limitationen}
-[Bekannte Fehlerfälle, technische Grenzen, Hardwareabhängigkeiten und nicht getestete Szenarien beschreiben.] 
-
+% 5. Zusammenfassung und Ausblick
 \section{Zusammenfassung und Ausblick}
-[Erreichte Ziele und zentralen Ergebnisse zusammenfassen. Einschränkungen nennen und mögliche Erweiterungen vorschlagen.] 
+
+  % A: Optional Ergebnisse
+  \subsection{Ergebnisse}
+  [Mess- und Testergebnisse in Tabellen und Abbildungen darstellen und bewerten.] 
+
+  % B: Zusammenfassung und Ausblick
+ \subsection{Zusammenfassung und Ausblick}
+  [Kurzes Fazit zur Zielerreichung und Ausblick auf zukünftige Erweiterungen (z. B. Einbindung weiterer Lasertracker-Hersteller wie Faro oder zusätzliche Automatisierungsfunktionen).] 
 
 \section*{Danksagung}
-[Unterstützung durch Firma, Betreuende oder Fachbereiche nennen.] 
+  [Unterstützung durch Firma, Betreuende oder Fachbereiche nennen.] 
 
 \begin{thebibliography}{00}
+% Beispiel Quellen
 \bibitem{lasertracker} Referenz zur Lasertracker-Dokumentation.
 \bibitem{opcua} IEC 62541, OPC Unified Architecture.
 \bibitem{pythonnet} Referenz zur pythonnet-Dokumentation.

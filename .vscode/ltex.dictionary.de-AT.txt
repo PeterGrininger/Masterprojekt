@@ -2,3 +2,7 @@ Sinumerik
 One-NC-Steuerung
 Sinumerik
 One-NC-Steuerung
+Gram-Schmidt-Orthogonalisierung
+Geradenfitting
+Secondary
+Secondary

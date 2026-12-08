@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.29)  29 NOV 2026 16:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.29)  8 DEC 2026 14:37
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"c:/Users/peder/OneDrive/Desktop/Studium/RSE_Master/3. Semester/Masterprojekt/LaTeX/masterprojekt.tex"
-(c:/Users/peder/OneDrive/Desktop/Studium/RSE_Master/3. Semester/Masterprojekt/LaTeX/masterprojekt.tex
+**c:/Software/Masterprojekt/masterprojekt.tex
+(c:/Software/Masterprojekt/masterprojekt.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
 (./IEEEtran.cls
@@ -281,34 +281,34 @@ Underfull \hbox (badness 2285) in paragraph at lines 31--34
  []
 
 
-Underfull \hbox (badness 1430) in paragraph at lines 49--50
+Underfull \hbox (badness 1430) in paragraph at lines 56--57
 [][]\OT1/ptm/m/n/10 Ubergeordnetes Ziel dieser Ar-beit ist die Konzep-tion,
  []
 
 
-Underfull \hbox (badness 5431) in paragraph at lines 49--50
+Underfull \hbox (badness 5431) in paragraph at lines 56--57
 \OT1/ptm/m/n/10 Im-ple-men-tierung und Be-w-er-tung einer Python-basierten
  []
 
 
-Underfull \hbox (badness 3536) in paragraph at lines 49--50
+Underfull \hbox (badness 3536) in paragraph at lines 56--57
 \OT1/ptm/m/n/10 Schnittstelle zur au-toma-tisierten Daten-er-fas-sung f[]ur die
  []
 
 
-Underfull \hbox (badness 1502) in paragraph at lines 49--50
+Underfull \hbox (badness 1502) in paragraph at lines 56--57
 \OT1/ptm/m/n/10 Roboterkalib-rierung mit-tels eines Leica-Lasertrackers und
  []
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 52.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 59.
 (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 52.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 59.
  (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 1552) in paragraph at lines 55--56
+Underfull \hbox (badness 1552) in paragraph at lines 62--63
 []\OT1/ptm/b/n/10 Speicherung und Auswer-tung: \OT1/ptm/m/n/10 Bere-it-stel-lung einer
  []
 
@@ -316,70 +316,41 @@ Underfull \hbox (badness 1552) in paragraph at lines 55--56
 
 
 ]
-Underfull \hbox (badness 1609) in paragraph at lines 56--57
+Underfull \hbox (badness 1609) in paragraph at lines 63--64
 \OT1/ptm/m/n/10 is-tauglichkeit im Zusam-men-spiel von NC-Steuerung,
  []
 
 
-Underfull \hbox (badness 1874) in paragraph at lines 69--70
-\OT1/ptm/m/n/10 und Einord-nung eines Laser-track-ers in die Messtech-nik
+Underfull \hbox (badness 3713) in paragraph at lines 81--82
+[]\OT1/ptm/m/n/10 [Gram-Schmidt-Orthogonalisierung, Kreuzpro-dukt sowie
  []
 
 
-Underfull \hbox (badness 1454) in paragraph at lines 72--73
-\OT1/ptm/m/n/10 Verfahren, OPC-UA-Sicherheit sowie die rel-e-van-ten NC-
- []
-
-
-Underfull \hbox (badness 6944) in paragraph at lines 75--76
-\OT1/ptm/m/n/10 tracker sowie die ver-wen-dete Starrk[]orpertransformation
- []
-
-
-Underfull \hbox (badness 2790) in paragraph at lines 83--84
-[]\OT1/ptm/m/n/10 [Bestehende Werkzeuge, der Pro-to-typ und die zu-vor
- []
-
-
-Underfull \hbox (badness 7522) in paragraph at lines 98--99
-[]\OT1/ptm/m/n/8 NC-Messdaten und Track-er-daten wer-den einem
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 146--147
-[]\OT1/ptm/m/n/10 Validierte JSON-Konfiguration statt fest codierter
- []
-
-[2]
-Underfull \hbox (badness 10000) in paragraph at lines 154--155
-[]\OT1/ptm/m/n/10 [Verwendung des Leica-SDKs []uber python-net,
- []
-
-
-Underfull \hbox (badness 6927) in paragraph at lines 154--155
-\OT1/ptm/m/n/10 Ger[]ateinitialisierung, Positions- und Mess-be-fehle sowie
- []
-
-
-Underfull \hbox (badness 4967) in paragraph at lines 160--161
-[]\OT1/ptm/m/n/10 [Zustandsautomat, Worker-Thread, Ereignisver-ar-beitung,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 171--172
+Underfull \hbox (badness 10000) in paragraph at lines 112--113
 []\OT1/ptm/m/n/10 [Hardware-, Simulator- und Software-Testumgebung
  []
 
 
-Underfull \hbox (badness 3612) in paragraph at lines 183--184
-[]\OT1/ptm/m/n/10 [Bekannte Fehlerf[]alle, tech-nis-che Gren-zen, Hard-ware-
+Underfull \hbox (badness 6380) in paragraph at lines 138--143
+\OT1/ptm/m/n/10 Konfiguration (Main/Secondary). 2. Tracker- und NC-
  []
 
 
-Underfull \hbox (badness 2698) in paragraph at lines 186--187
-[]\OT1/ptm/m/n/10 [Erreichte Ziele und zen-tralen Ergeb-nisse zusam-men-
+Underfull \hbox (badness 5446) in paragraph at lines 153--154
+[]\OT1/ptm/m/n/10 [Kurzes Fazit zur Ziel-er-re-ichung und Aus-blick auf
  []
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--154
+\OT1/ptm/m/n/10 zuk[]unftige Er-weiterun-gen (z. B. Ein-bindung weit-erer
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--154
+\OT1/ptm/m/n/10 Lasertracker-Hersteller wie Faro oder zus[]atzliche
+ []
+
+[2]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -391,22 +362,24 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[3] (build/masterprojekt.aux)
+[3
+
+] (build/masterprojekt.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4200 strings out of 467050
- 65292 string characters out of 5410549
- 497474 words of memory out of 5000000
- 33547 multiletter control sequences out of 15000+600000
- 666593 words of font info for 112 fonts, out of 8000000 for 9000
+ 4171 strings out of 467050
+ 64709 string characters out of 5410549
+ 493453 words of memory out of 5000000
+ 33527 multiletter control sequences out of 15000+600000
+ 660662 words of font info for 97 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,10n,65p,789b,302s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,8n,65p,732b,287s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/texlive/2026/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on build/masterprojekt.pdf (3 pages, 77987 bytes).
+Output written on build/masterprojekt.pdf (3 pages, 74740 bytes).
 PDF statistics:
  40 PDF objects out of 1000 (max. 8388607)
  24 compressed objects within 1 object stream
